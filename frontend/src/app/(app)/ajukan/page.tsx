@@ -24,12 +24,12 @@ export default function Page() {
   };
   return (
     <Screen title={`Ajukan ke ${nama}`} back="/lembaga-cocok" actions={<>
-      <button className="btn" disabled={!wajib} onClick={ajukan}>Izinkan dan ajukan</button>
+      <button className="btn" data-tour="izinkan" disabled={!wajib} onClick={ajukan}>Izinkan dan ajukan</button>
       <button className="btn-o" onClick={() => router.push("/beranda")}>Batal</button>
     </>}>
       {pesan && <p role="alert" className="t-sec m-0">{pesan}</p>}
       <h2 className="t-head m-0">Yang dibagikan</h2>
-      <div className="card">
+      <div className="card" data-tour="dibagi">
         {dibagi.map(([k, t]) => (
           <button key={k} type="button" role="checkbox" aria-checked={j.bagikan[k]} className="row w-full border-0 bg-transparent text-left" onClick={() => set({ bagikan: { ...j.bagikan, [k]: !j.bagikan[k] } })}>
             <span className="t-head">{t}</span>{j.bagikan[k] && <Check size={18} className="text-blue" aria-label="Dibagikan" />}

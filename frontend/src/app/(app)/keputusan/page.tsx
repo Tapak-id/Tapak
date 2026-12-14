@@ -43,7 +43,7 @@ export default function Page() {
       <div className="card">
         {["Diajukan", "Ditinjau", "Diputuskan"].map((t) => <div key={t} className="row"><span className="t-head">{t}</span><Check className="text-navy" aria-label="Selesai" /></div>)}
       </div>
-      <div className="card hero px-[18px] py-3.5"><span className="t-sec">Didanai, {penetapan.termin.map((t) => `Tahap ${t.tahap}`).join(" dan ")}</span><div className="t-title">{jt(penetapan.nominal)}</div></div>
+      <div className="card hero px-[18px] py-3.5" data-tour="didanai"><span className="t-sec">Didanai, {penetapan.termin.map((t) => `Tahap ${t.tahap}`).join(" dan ")}</span><div className="t-title">{jt(penetapan.nominal)}</div></div>
       <div className="card">
         {penetapan.termin.map((t) => (
           <div key={t.ke} className="row"><div className="flex flex-col"><span className="t-head">Pencairan {t.ke}</span><span className="t-sec">{t.syarat === "langsung" ? "Cair langsung" : "Cair setelah tahap sebelumnya disetujui"}</span></div><span className="t-head">{jt(t.nominal)}</span></div>

@@ -1,5 +1,8 @@
 // Klien API Tapak. Mode live aktif bila NEXT_PUBLIC_USE_MOCK=false; selain itu layar memakai data contoh.
-export const LIVE = process.env.NEXT_PUBLIC_USE_MOCK === "false";
+const LIVE_ENV = process.env.NEXT_PUBLIC_USE_MOCK === "false";
+export let LIVE = LIVE_ENV;
+// Hanya dipakai hero landing: paksa data contoh selama tur tampil, lalu kembalikan.
+export const setDemoMode = (on: boolean) => { LIVE = on ? false : LIVE_ENV; };
 
 const BASE = "/api/v1";
 const TOKEN = "tapak-token";

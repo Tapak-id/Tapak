@@ -1,12 +1,15 @@
 "use client";
 import "@fontsource/newsreader/300.css";
 import "@fontsource-variable/geist/index.css";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Cards from "./Cards";
-import Dashboard from "./Dashboard";
 import Grass from "./Grass";
 import "./landing.css";
+
+// Tur interaktif memuat komponen asli app, jadi hanya dimuat di browser.
+const HeroTour = dynamic(() => import("../hero-tour/HeroTour"), { ssr: false, loading: () => <div style={{ width: "100%", aspectRatio: "1000 / 470", borderRadius: 18, background: "rgba(255,255,255,.12)" }} /> });
 
 const LOGOS: [string, React.ReactNode][] = [
   ["Pemilik rumah", <path key="a" d="M3 11l9-8 9 8v9H3z" />],
@@ -61,7 +64,7 @@ export default function Landing() {
             <a href="#" className="lp-tour" onClick={(e) => e.preventDefault()}>▷ Lihat cara kerjanya</a>
           </div>
         </div>
-        <div className="lp-dash-in"><div className="lp-tilt" ref={tilt}><Dashboard /></div></div>
+        <div className="lp-dash-in"><HeroTour /></div>
         <div className="lp-grass-pos" ref={grass}><Grass cursor={cursor} /></div>
         <div className="lp-marquee" aria-label="Untuk siapa Tapak">
           <div>

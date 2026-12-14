@@ -75,7 +75,7 @@ export default function Page() {
   };
 
   return (
-    <Screen title="Saran AI" back="/foto" actions={<button className="btn" disabled={state !== "siap"} onClick={simpan}>Konfirmasi dan simpan</button>}>
+    <Screen title="Saran AI" back="/foto" actions={<button className="btn" data-tour="simpan" disabled={state !== "siap"} onClick={simpan}>Konfirmasi dan simpan</button>}>
       {state === "jalan" && <p className="t-sec m-0" aria-live="polite">AI sedang membaca fotomu...</p>}
       {pesan && <p role="alert" className="t-sec m-0">{pesan}</p>}
       {fotoAktif && (
@@ -99,7 +99,7 @@ export default function Page() {
         <span className="t-head">AI melihat di fotomu</span>
         <Tag>{dikonfirmasi} dari {daftar.length} dikonfirmasi</Tag>
       </div>
-      <ul className="card m-0 list-none p-0">
+      <ul className="card m-0 list-none p-0" data-tour="temuan">
         {daftar.map((t, n) => {
           const a = j.jawabanAi[t.id];
           return (
@@ -116,7 +116,7 @@ export default function Page() {
                 : t.tipe === "saran" ? <span className="tag">Saran</span>
                 : (
                   <div className="flex items-center gap-1.5">
-                    <button className="btn-s fill" onClick={(e) => { e.stopPropagation(); jawab(t.id, "ya"); }}>Ya</button>
+                    <button className="btn-s fill" data-tour="ya" onClick={(e) => { e.stopPropagation(); jawab(t.id, "ya"); }}>Ya</button>
                     <button className="btn-s" onClick={(e) => { e.stopPropagation(); jawab(t.id, "ubah"); }}>Ubah</button>
                   </div>
                 )}

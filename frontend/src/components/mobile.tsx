@@ -61,8 +61,8 @@ export function Switch({ checked, onChange, label }: { checked: boolean; onChang
   return <button type="button" role="switch" aria-checked={checked} aria-label={label} className="sw" onClick={() => onChange(!checked)} />;
 }
 
-export function PrimaryLink({ href, children, outline }: { href: string; children: ReactNode; outline?: boolean }) {
-  return <Link href={href} className={outline ? "btn-o" : "btn"}>{children}</Link>;
+export function PrimaryLink({ href, children, outline, tour }: { href: string; children: ReactNode; outline?: boolean; tour?: string }) {
+  return <Link href={href} className={outline ? "btn-o" : "btn"} data-tour={tour}>{children}</Link>;
 }
 
 export function Seg({ items, value, onChange }: { items: string[]; value: string; onChange: (v: string) => void }) {

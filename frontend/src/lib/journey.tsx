@@ -34,17 +34,18 @@ const awal: Journey = {
 const Ctx = createContext<{ j: Journey; set: (p: Partial<Journey>) => void; reset: () => void } | null>(null);
 const KEY = "tapak-journey-v1";
 
-export function JourneyProvider({ children }: { children: ReactNode }) {
+export function JourneyProvider({ children, persist = true }: { children: ReactNode; persist?: boolean }) {
   const [j, setJ] = useState<Journey>(awal);
   useEffect(() => {
+    if (!persist) return;
     try { const raw = localStorage.getItem(KEY); if (raw) { const t = JSON.parse(raw); setJ({ ...awal, ...t, profil: { ...awal.profil, ...t.profil } }); } } catch { /* abaikan */ }
-  }, []);
+  }, [persist]);
   const set = useCallback((p: Partial<Journey>) => setJ((s) => {
     const n = { ...s, ...p };
-    try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* penyimpanan penuh */ }
+    if (persist) try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* penyimpanan penuh */ }
     return n;
-  }), []);
-  const reset = useCallback(() => { localStorage.removeItem(KEY); setJ(awal); }, []);
+  }), [persist]);
+  const reset = useCallback(() => { if (persist) localStorage.removeItem(KEY); setJ(awal); }, [persist]);
   const v = useMemo(() => ({ j, set, reset }), [j, set, reset]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 }

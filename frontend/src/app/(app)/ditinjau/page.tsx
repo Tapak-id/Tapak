@@ -30,8 +30,8 @@ export default function Page() {
     );
   }
   return (
-    <Screen title="Pengajuan ditinjau" back="/beranda" actions={<PrimaryLink href="/keputusan">Lihat keputusan</PrimaryLink>}>
-      <div className="card">
+    <Screen title="Pengajuan ditinjau" back="/beranda" actions={<PrimaryLink href="/keputusan" tour="lihat-keputusan">Lihat keputusan</PrimaryLink>}>
+      <div className="card" data-tour="status">
         <div className="row"><div className="flex flex-col"><span className="t-head">Diajukan</span><span className="t-sec">8 Des 2026</span></div><Check className="text-navy" aria-label="Selesai" /></div>
         <div className="row"><div className="flex flex-col"><span className="t-head">Ditinjau</span><span className="t-sec">Lembaga Z minta kelengkapan</span></div><span className="h-5 w-5 rounded-full bg-[#c9d6f2]" aria-label="Sedang berjalan" /></div>
       </div>
