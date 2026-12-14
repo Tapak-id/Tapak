@@ -9,7 +9,7 @@ export default function Page() {
   const router = useRouter();
   const ok = /^[A-Z]{2}-\d{2}-[A-Z]{2}\d{2}$/.test(kode.trim().toUpperCase());
   return (
-    <Screen title="Masuk dengan kode wilayah" back="/"
+    <Screen title="Masuk dengan kode wilayah" back="/masuk"
       actions={<button className="btn" disabled={!ok} onClick={() => router.push("/otp")}>Lanjut</button>}>
       <p className="t-sec m-0">Kode ada di QR yang dibagikan RT atau pendamping.</p>
       <label className="card flex items-center justify-between px-[18px] py-3">

@@ -9,7 +9,7 @@ export default function Page() {
         <label className="flex flex-col gap-1 text-sm font-semibold">Email kerja<input className="field" type="email" autoComplete="username" placeholder="nama@lembaga.id" required /></label>
         <label className="flex flex-col gap-1 text-sm font-semibold">Kata sandi<input className="field" type="password" autoComplete="current-password" placeholder="Kata sandi" required /></label>
         <button className="btn" type="submit">Masuk</button>
-        <Link href="/" className="text-center text-sm font-semibold text-blue">Saya pemilik rumah</Link>
+        <Link href="/masuk" className="text-center text-sm font-semibold text-blue">Saya pemilik rumah</Link>
       </form>
     </div>
   );
