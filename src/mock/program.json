@@ -1,0 +1,42 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_program": "LZ-RLH-2026-01",
+  "dibuat_oleh": "Bu K (admin Lembaga Z)",
+  "dibuat_pada": "2026-11-18T09:00:00+07:00",
+  "lembaga": "Lembaga Amil Zakat Z (fiktif)",
+  "nama_program": "Rumah Layak 2026",
+  "wilayah": {
+    "kelurahan": "Kelurahan X (disamarkan)",
+    "rw": "RW 02",
+    "rt": [
+      "RT 05",
+      "RT 06",
+      "RT 07"
+    ]
+  },
+  "kuota_rumah": 25,
+  "plafon_per_rumah_rp": 10000000,
+  "plafon_asumsi": true,
+  "pekerjaan_ditanggung": [
+    "atap",
+    "sanitasi"
+  ],
+  "syarat_penerima": {
+    "status_tanah_diterima": [
+      "SHM",
+      "AJB",
+      "girik",
+      "warisan belum dipecah"
+    ],
+    "warisan_wajib_dokumen": "surat keterangan waris dari RT",
+    "tanah_sengketa": "tidak diterima"
+  },
+  "skema_pencairan": "termin per tahap, termin berikutnya cair setelah tahap sebelumnya disetujui",
+  "sampel_survei_persen": 20,
+  "verifikator": [
+    "Mas V"
+  ],
+  "keuangan": [
+    "Bagian keuangan Lembaga Z"
+  ]
+}

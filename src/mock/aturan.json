@@ -1,0 +1,84 @@
+{
+ "versi": "aturan-v1.0",
+ "ditinjau": "Pak S (penasihat teknis), 20 Nov 2026",
+ "kriteria": [
+  {
+   "kode": "Kode",
+   "kriteria": "Kriteria",
+   "data": "Data yang dipakai",
+   "aturan": "Aturan",
+   "hasil": "Hasil yang mungkin",
+   "sumber": "Sumber"
+  },
+  {
+   "kode": "K1",
+   "kriteria": "Ketahanan bangunan (material)",
+   "data": "label material atap, dinding, lantai",
+   "aturan": "Material ada di daftar layak BPS",
+   "hasil": "memenuhi / belum / tidak jelas",
+   "sumber": "Indikator BPS rumah layak huni [cek daftar material]"
+  },
+  {
+   "kode": "K1b",
+   "kriteria": "Ketahanan bangunan (kondisi)",
+   "data": "tanda bocor, karat, lapuk, retak (dikonfirmasi pemilik)",
+   "aturan": "Ada tanda rusak -> perlu perbaikan",
+   "hasil": "baik / perlu perbaikan",
+   "sumber": "Aturan tim, divalidasi penasihat teknis"
+  },
+  {
+   "kode": "K2",
+   "kriteria": "Luas lantai per penghuni",
+   "data": "luas (m2) / penghuni",
+   "aturan": "nilai >= 7,2 m2 -> memenuhi",
+   "hasil": "memenuhi / belum",
+   "sumber": "Ambang BPS 7,2 m2 per kapita [cek]"
+  },
+  {
+   "kode": "K3",
+   "kriteria": "Air minum layak",
+   "data": "sumber air minum dan mandi",
+   "aturan": "Sesuai daftar sumber layak BPS",
+   "hasil": "memenuhi / belum / tidak jelas",
+   "sumber": "Indikator BPS"
+  },
+  {
+   "kode": "K4",
+   "kriteria": "Sanitasi layak",
+   "data": "jenis jamban, kepemilikan, pembuangan",
+   "aturan": "Jamban leher angsa + tangki septik",
+   "hasil": "memenuhi / belum",
+   "sumber": "Indikator BPS [cek jamban bersama]"
+  }
+ ],
+ "prioritas": [
+  {
+   "urutan": "Urutan",
+   "kelompok": "Kelompok",
+   "contoh": "Contoh pekerjaan",
+   "wajibCekTukang": "Wajib cek tukang di lokasi?",
+   "alasan": "Alasan"
+  },
+  {
+   "urutan": 1,
+   "kelompok": "Keselamatan",
+   "contoh": "atap bocor, rangka lapuk, dinding miring",
+   "wajibCekTukang": "Ya",
+   "alasan": "Mencegah kecelakaan dan kerusakan lanjutan"
+  },
+  {
+   "urutan": 2,
+   "kelompok": "Kesehatan",
+   "contoh": "jamban, tangki septik, air bersih, ventilasi",
+   "wajibCekTukang": "Tidak",
+   "alasan": "Mencegah penyakit"
+  },
+  {
+   "urutan": 3,
+   "kelompok": "Kenyamanan dan luas",
+   "contoh": "lantai, plester, papan dinding non-struktur",
+   "wajibCekTukang": "Tidak",
+   "alasan": "Dikerjakan setelah bangunan aman"
+  }
+ ]
+}

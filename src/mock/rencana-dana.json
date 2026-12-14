@@ -1,0 +1,17 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "waktu": "2026-12-05T16:10:00+07:00",
+  "diisi_oleh": "Pak A (didampingi Bu R)",
+  "tabungan": {
+    "jenis": "arisan RT",
+    "per_bulan_rp": 250000,
+    "asumsi": true,
+    "saldo_saat_ini_rp": 0
+  },
+  "pilihan_pemilik": {
+    "Tahap 1": "ajukan ke Lembaga Z",
+    "Tahap 2": "ajukan ke Lembaga Z",
+    "Tahap 3": "tabungan sendiri"
+  }
+}

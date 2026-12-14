@@ -1,0 +1,30 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "versi": [
+    {
+      "v": 1,
+      "tanggal": "7 Des 2026",
+      "pemicu": "rencana dicek",
+      "status": "Ketahanan: perlu perbaikan; Sanitasi: belum"
+    },
+    {
+      "v": 2,
+      "tanggal": "25 Des 2026",
+      "pemicu": "Tahap 1 disetujui",
+      "status": "Atap: baik"
+    },
+    {
+      "v": 3,
+      "tanggal": "9 Jan 2027",
+      "pemicu": "Tahap 2 disetujui",
+      "status": "Sanitasi: memenuhi"
+    },
+    {
+      "v": 4,
+      "tanggal": "Okt 2027 (rencana)",
+      "pemicu": "Tahap 3 selesai dari tabungan",
+      "status": "Lantai dan dinding: baik"
+    }
+  ]
+}

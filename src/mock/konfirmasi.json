@@ -1,0 +1,63 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "waktu": "2026-12-03T15:56:00+07:00",
+  "dikonfirmasi_oleh": "Pak A (dibacakan Bu R)",
+  "jawaban": [
+    {
+      "bagian": "atap",
+      "saran_ai": "seng gelombang",
+      "jawaban": "ya",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "atap",
+      "saran_ai": "karat",
+      "jawaban": "ya",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "atap",
+      "saran_ai": "noda bocor (kurang yakin)",
+      "jawaban": "ya",
+      "jumlah_titik": 3,
+      "asal": "AI_dikonfirmasi_plus_manual"
+    },
+    {
+      "bagian": "dinding",
+      "saran_ai": "campuran bata dan papan",
+      "jawaban": "ya",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "dinding",
+      "saran_ai": "papan lapuk (kurang yakin)",
+      "jawaban": "ya, sisi belakang",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "lantai",
+      "saran_ai": "semen retak",
+      "jawaban": "ya",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "dapur",
+      "saran_ai": "dinding papan, lantai semen",
+      "jawaban": "ya",
+      "asal": "AI_dikonfirmasi"
+    },
+    {
+      "bagian": "jamban",
+      "saran_ai": null,
+      "jawaban": "tidak punya sendiri",
+      "asal": "manual"
+    },
+    {
+      "bagian": "air",
+      "saran_ai": null,
+      "jawaban": "galon untuk minum, sumur tetangga untuk mandi",
+      "asal": "manual"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "pemilik": "Bapak A. (nama disamarkan)",
+  "waktu": "2026-12-03T15:31:00+07:00",
+  "teks_yang_ditampilkan": [
+    "1. Data yang dikumpulkan: foto rumah, ukuran rumah, jumlah penghuni, status tanah, nomor HP.",
+    "2. Untuk apa: menyusun rencana perbaikan dan mengajukannya ke lembaga yang Bapak/Ibu pilih.",
+    "3. Siapa yang melihat: hanya lembaga yang Bapak/Ibu izinkan. Izin bisa dicabut kapan saja."
+  ],
+  "persetujuan_per_tujuan": {
+    "menyusun_berkas_dan_rencana": true,
+    "lokasi_foto": true,
+    "dibantu_pendamping": true,
+    "dipakai_untuk_penelitian_anonim": false
+  },
+  "dibacakan_oleh": "Bu R (pendamping)",
+  "versi_teks": "consent-v1.0"
+}

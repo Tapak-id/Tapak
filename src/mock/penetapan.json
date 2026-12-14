@@ -1,0 +1,27 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "id_program": "LZ-RLH-2026-01",
+  "ditetapkan_oleh": "Bu K (admin Lembaga Z)",
+  "waktu": "2026-12-13T14:00:00+07:00",
+  "dasar": "rapat komite Lembaga Z (di luar aplikasi)",
+  "nominal_rp": 9500000,
+  "termin": [
+    {
+      "ke": 1,
+      "tahap": 1,
+      "nominal_rp": 5800000,
+      "syarat": "langsung"
+    },
+    {
+      "ke": 2,
+      "tahap": 2,
+      "nominal_rp": 3700000,
+      "syarat": "tahap 1 disetujui verifikator"
+    }
+  ],
+  "tahap_tidak_didanai": {
+    "tahap": 3,
+    "alasan": "di luar jenis pekerjaan program; direncanakan dari tabungan"
+  }
+}

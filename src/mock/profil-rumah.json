@@ -1,0 +1,21 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "diisi_oleh": "Bu R (mode pendamping) atas persetujuan pemilik",
+  "waktu": "2026-12-03T15:35:00+07:00",
+  "penghuni": 5,
+  "ukuran_rumah_m": {
+    "panjang": 6.0,
+    "lebar": 5.0,
+    "cara_ukur": "meteran"
+  },
+  "jumlah_lantai": 1,
+  "status_tanah": "warisan, belum dipecah",
+  "dokumen_tanah_dimiliki": "AJB atas nama almarhum ayah (tidak diunggah)",
+  "sumber_air": {
+    "minum": "air galon",
+    "mandi_cuci": "sumur tetangga"
+  },
+  "jamban": "tidak punya sendiri, numpang tetangga",
+  "mode_isi": "didampingi"
+}

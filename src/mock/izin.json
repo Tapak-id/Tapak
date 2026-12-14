@@ -1,0 +1,23 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_izin": "IZN-0412-01",
+  "id_berkas": "BR-0412",
+  "diberikan_kepada": "Lembaga Z",
+  "waktu": "2026-12-05T16:14:00+07:00",
+  "berlaku_sampai": "2027-06-06",
+  "cakupan_dibagikan": [
+    "berkas kondisi",
+    "foto 6 titik",
+    "Peta Perbaikan dan RAB",
+    "status tanah",
+    "catatan tabungan",
+    "riwayat bantuan"
+  ],
+  "tidak_dibagikan": [
+    "nomor HP",
+    "alamat lengkap (dibuka hanya setelah pemilik setuju jadwal survei)",
+    "koordinat GPS persis"
+  ],
+  "bisa_dicabut": true,
+  "dicabut_pada": null
+}

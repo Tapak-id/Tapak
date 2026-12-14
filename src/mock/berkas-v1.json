@@ -1,0 +1,78 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "versi": 1,
+  "dibuat": "2026-12-07T17:00:00+07:00",
+  "status_per_dimensi": {
+    "dokumentasi": "lengkap",
+    "rencana": "dicek",
+    "pengajuan": "belum",
+    "pendanaan": "belum",
+    "pengerjaan": "belum"
+  },
+  "temuan_4_kriteria": {
+    "ketahanan_bangunan": {
+      "material": "memenuhi [cek daftar BPS]",
+      "kondisi": "perlu perbaikan",
+      "detail": [
+        "atap seng berkarat, bocor 3 titik",
+        "papan dinding belakang lapuk",
+        "lantai semen retak"
+      ]
+    },
+    "luas_per_penghuni": {
+      "nilai_m2": 6.0,
+      "ambang_m2": 7.2,
+      "hasil": "belum",
+      "masuk_rencana": false,
+      "catatan": "tidak bisa diselesaikan lewat perbaikan bertahap"
+    },
+    "air_minum": {
+      "hasil": "tidak jelas",
+      "tindak_lanjut": "dicek pendamping"
+    },
+    "sanitasi": {
+      "hasil": "belum",
+      "detail": "tidak punya jamban sendiri"
+    }
+  },
+  "peta_perbaikan": [
+    {
+      "tahap": 1,
+      "nama": "Atap",
+      "alasan": "Atap dulu karena bocor membuat dinding dan lantai cepat rusak.",
+      "rentang_rp": [
+        5000000,
+        6805000
+      ],
+      "wajib_cek_tukang": true,
+      "cek_tukang": "sudah (Pak T, 4 Des 2026)"
+    },
+    {
+      "tahap": 2,
+      "nama": "Jamban",
+      "alasan": "Jamban sendiri mencegah penyakit dan tidak lagi bergantung tetangga.",
+      "rentang_rp": [
+        3200000,
+        4200000
+      ]
+    },
+    {
+      "tahap": 3,
+      "nama": "Lantai dan dinding belakang",
+      "alasan": "Dikerjakan setelah atap aman agar tidak rusak lagi.",
+      "rentang_rp": [
+        2000000.0,
+        2800000.0
+      ]
+    }
+  ],
+  "versi_aturan": "aturan-v1.0 (ditinjau Pak S, penasihat teknis)",
+  "versi_harga": "harga-2026-11",
+  "tinjauan_sampel": {
+    "terpilih": true,
+    "peninjau": "Pak S",
+    "hasil": "sesuai",
+    "waktu": "2026-12-05T13:30:00+07:00"
+  }
+}

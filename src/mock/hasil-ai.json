@@ -1,0 +1,139 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "model": "klasifikasi-material v0.3 (dilatih awal dataset publik, disetel foto lokal)",
+  "aturan_tampil": {
+    "yakin": ">=0.75",
+    "kurang_yakin": "0.50-0.74",
+    "tidak_ditampilkan": "<0.50"
+  },
+  "hasil": [
+    {
+      "foto": "01_tampak_depan.jpg",
+      "kualitas": "lolos",
+      "temuan": [
+        {
+          "bagian": "atap",
+          "label": "seng gelombang",
+          "keyakinan": 0.91
+        },
+        {
+          "bagian": "atap",
+          "label": "karat",
+          "keyakinan": 0.86
+        },
+        {
+          "bagian": "dinding_luar",
+          "label": "bata tanpa plester",
+          "keyakinan": 0.79
+        },
+        {
+          "bagian": "dinding_luar",
+          "label": "papan kayu",
+          "keyakinan": 0.83
+        },
+        {
+          "bagian": "bangunan",
+          "label": "1 lantai",
+          "keyakinan": 0.97
+        }
+      ]
+    },
+    {
+      "foto": "02a_atap_dalam_DITOLAK_gelap.jpg",
+      "kualitas": "ditolak",
+      "alasan": "kecerahan rata-rata 21/255 di bawah batas 60",
+      "pesan_ke_pengguna": "Foto terlalu gelap. Nyalakan lampu atau senter, lalu foto ulang."
+    },
+    {
+      "foto": "02b_atap_dalam.jpg",
+      "kualitas": "lolos",
+      "temuan": [
+        {
+          "bagian": "atap",
+          "label": "seng gelombang",
+          "keyakinan": 0.94
+        },
+        {
+          "bagian": "atap",
+          "label": "karat",
+          "keyakinan": 0.81
+        },
+        {
+          "bagian": "atap",
+          "label": "noda bocor",
+          "keyakinan": 0.58
+        },
+        {
+          "bagian": "rangka",
+          "label": "kayu",
+          "keyakinan": 0.88
+        },
+        {
+          "bagian": "rangka",
+          "label": "kayu lapuk",
+          "keyakinan": 0.41
+        }
+      ]
+    },
+    {
+      "foto": "03_dinding_belakang.jpg",
+      "kualitas": "lolos",
+      "temuan": [
+        {
+          "bagian": "dinding",
+          "label": "bata",
+          "keyakinan": 0.88
+        },
+        {
+          "bagian": "dinding",
+          "label": "papan kayu",
+          "keyakinan": 0.9
+        },
+        {
+          "bagian": "dinding",
+          "label": "papan lapuk",
+          "keyakinan": 0.66
+        }
+      ]
+    },
+    {
+      "foto": "04_lantai.jpg",
+      "kualitas": "lolos",
+      "temuan": [
+        {
+          "bagian": "lantai",
+          "label": "semen",
+          "keyakinan": 0.93
+        },
+        {
+          "bagian": "lantai",
+          "label": "retak",
+          "keyakinan": 0.77
+        }
+      ]
+    },
+    {
+      "foto": "05_dapur.jpg",
+      "kualitas": "lolos",
+      "temuan": [
+        {
+          "bagian": "dapur_dinding",
+          "label": "papan kayu",
+          "keyakinan": 0.84
+        },
+        {
+          "bagian": "dapur_lantai",
+          "label": "semen",
+          "keyakinan": 0.8
+        }
+      ]
+    },
+    {
+      "foto": "06_kamar_mandi",
+      "kualitas": "tidak_ada",
+      "alasan": "pemilik memilih 'tidak ada'"
+    }
+  ],
+  "catatan": "Label 'kayu lapuk' pada foto atap (0,41) tidak ditampilkan; kondisi rangka dicek tukang di lokasi."
+}

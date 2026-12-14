@@ -1,0 +1,222 @@
+{
+ "versi": "harga-2026-11",
+ "wilayah": "Kelurahan X",
+ "sumber": [
+  "Toko Bangunan Contoh 1 (16 Nov 2026)",
+  "Toko Bangunan Contoh 2 (16 Nov 2026)",
+  "Toko Bangunan Contoh 3 (17 Nov 2026)"
+ ],
+ "hspk": "Pergub DKI 17/2025 (diisi saat pilot)",
+ "items": [
+  {
+   "kode": "M01",
+   "uraian": "Seng gelombang BJLS 0,30 mm 180x80 cm",
+   "satuan": "lembar",
+   "toko": [
+    66000,
+    60000,
+    75000
+   ]
+  },
+  {
+   "kode": "M02",
+   "uraian": "Nok seng",
+   "satuan": "lembar",
+   "toko": [
+    40000,
+    45000,
+    50000
+   ]
+  },
+  {
+   "kode": "M03",
+   "uraian": "Kayu usuk 5/7 panjang 4 m",
+   "satuan": "batang",
+   "toko": [
+    50000,
+    58000,
+    65000
+   ]
+  },
+  {
+   "kode": "M04",
+   "uraian": "Kayu reng 2/3 panjang 4 m",
+   "satuan": "batang",
+   "toko": [
+    15000,
+    18000,
+    20000
+   ]
+  },
+  {
+   "kode": "M05",
+   "uraian": "Talang seng",
+   "satuan": "m",
+   "toko": [
+    40000,
+    48000,
+    55000
+   ]
+  },
+  {
+   "kode": "M06",
+   "uraian": "Paket paku, karet seng, lem",
+   "satuan": "paket",
+   "toko": [
+    200000,
+    230000,
+    260000
+   ]
+  },
+  {
+   "kode": "M07",
+   "uraian": "Kloset jongkok leher angsa",
+   "satuan": "buah",
+   "toko": [
+    150000,
+    175000,
+    200000
+   ]
+  },
+  {
+   "kode": "M08",
+   "uraian": "Buis beton diameter 80 cm",
+   "satuan": "ring",
+   "toko": [
+    200000,
+    225000,
+    250000
+   ]
+  },
+  {
+   "kode": "M09",
+   "uraian": "Tutup buis beton",
+   "satuan": "buah",
+   "toko": [
+    100000,
+    110000,
+    125000
+   ]
+  },
+  {
+   "kode": "M10",
+   "uraian": "Paket pipa PVC 4\" dan 3\" + sambungan",
+   "satuan": "paket",
+   "toko": [
+    300000,
+    350000,
+    400000
+   ]
+  },
+  {
+   "kode": "M11",
+   "uraian": "Semen 40 kg",
+   "satuan": "sak",
+   "toko": [
+    60000,
+    65000,
+    70000
+   ]
+  },
+  {
+   "kode": "M12",
+   "uraian": "Paket pasir dan batu split (jamban)",
+   "satuan": "paket",
+   "toko": [
+    250000,
+    280000,
+    305000
+   ]
+  },
+  {
+   "kode": "M13",
+   "uraian": "Batako",
+   "satuan": "buah",
+   "toko": [
+    3000,
+    3200,
+    3500
+   ]
+  },
+  {
+   "kode": "M14",
+   "uraian": "Paket atap bilik (seng + rangka)",
+   "satuan": "paket",
+   "toko": [
+    170000,
+    195000,
+    220000
+   ]
+  },
+  {
+   "kode": "M15",
+   "uraian": "Pasir pasang",
+   "satuan": "m3",
+   "toko": [
+    250000,
+    275000,
+    300000
+   ]
+  },
+  {
+   "kode": "M16",
+   "uraian": "Papan kayu 2/20 panjang 4 m",
+   "satuan": "lembar",
+   "toko": [
+    35000,
+    40000,
+    45000
+   ]
+  },
+  {
+   "kode": "M17",
+   "uraian": "Kayu rangka 5/7 panjang 4 m",
+   "satuan": "batang",
+   "toko": [
+    50000,
+    58000,
+    65000
+   ]
+  },
+  {
+   "kode": "M18",
+   "uraian": "Paket paku dan cat kayu",
+   "satuan": "paket",
+   "toko": [
+    100000,
+    150000,
+    200000
+   ]
+  },
+  {
+   "kode": "U01",
+   "uraian": "Upah tukang",
+   "satuan": "hari",
+   "toko": [
+    160000,
+    175000,
+    190000
+   ]
+  },
+  {
+   "kode": "U02",
+   "uraian": "Upah pekerja",
+   "satuan": "hari",
+   "toko": [
+    130000,
+    140000,
+    150000
+   ]
+  },
+  {
+   "kode": "L01",
+   "uraian": "Angkut material dan buang puing (tahap 1)",
+   "satuan": "paket",
+   "toko": [
+    270000,
+    330000,
+    390000
+   ]
+  }
+ ]
+}

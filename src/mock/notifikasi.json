@@ -1,0 +1,74 @@
+[
+ {
+  "waktu": "2026-12-03T15:30:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Kode masuk Anda: 483920. Jangan berikan kode ini ke siapa pun."
+ },
+ {
+  "waktu": "2026-12-05T16:15:00+07:00",
+  "penerima": "Mas V",
+  "kanal": "dasbor",
+  "isi": "Berkas baru BR-0412 masuk ke antrean program Rumah Layak 2026."
+ },
+ {
+  "waktu": "2026-12-07T09:21:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Lembaga Z meminta foto surat keterangan waris dari RT. Batas: 14 Des 2026."
+ },
+ {
+  "waktu": "2026-12-07T09:21:00+07:00",
+  "penerima": "Bu R",
+  "kanal": "aplikasi",
+  "isi": "Berkas BR-0412 (Pak A) butuh pembaruan: surat keterangan waris RT."
+ },
+ {
+  "waktu": "2026-12-09T10:05:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Lembaga Z ingin survei rumah. Pilih jadwal di aplikasi: 11 Des 10.00 / 11 Des 14.00 / 12 Des 09.00."
+ },
+ {
+  "waktu": "2026-12-13T14:01:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Selamat, berkas Anda didanai Lembaga Z Rp9.500.000 untuk Tahap 1 dan 2. Termin 1 akan ditransfer."
+ },
+ {
+  "waktu": "2026-12-14T11:00:00+07:00",
+  "penerima": "Keuangan Lembaga Z",
+  "kanal": "email",
+  "isi": "Termin 1 BR-0412 Rp5.800.000 siap dicairkan."
+ },
+ {
+  "waktu": "2026-12-23T16:10:00+07:00",
+  "penerima": "Mas V",
+  "kanal": "dasbor",
+  "isi": "BR-0412 mengirim bukti Tahap 1 selesai untuk disetujui."
+ },
+ {
+  "waktu": "2026-12-25T11:21:00+07:00",
+  "penerima": "Keuangan Lembaga Z",
+  "kanal": "email",
+  "isi": "Tahap 1 BR-0412 disetujui. Termin 2 Rp3.700.000 siap dicairkan."
+ },
+ {
+  "waktu": "2026-12-25T11:21:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Tahap 1 (atap) disetujui. Termin 2 akan ditransfer."
+ },
+ {
+  "waktu": "2027-01-09T10:06:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Tahap 2 (jamban) disetujui. Terima kasih."
+ },
+ {
+  "waktu": "2027-10-01T09:00:00+07:00",
+  "penerima": "Pak A",
+  "kanal": "SMS",
+  "isi": "Musim hujan segera tiba. Cek atap dan talang rumah Anda."
+ }
+]

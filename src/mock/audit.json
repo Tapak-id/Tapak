@@ -1,0 +1,122 @@
+[
+ {
+  "waktu": "2026-12-03T15:31:00+07:00",
+  "pelaku": "Pak A",
+  "peran": "pemilik",
+  "aksi": "persetujuan_data",
+  "objek": "BR-0412",
+  "catatan": "consent-v1.0"
+ },
+ {
+  "waktu": "2026-12-03T15:33:00+07:00",
+  "pelaku": "Bu R",
+  "peran": "pendamping",
+  "aksi": "mode_pendamping_aktif",
+  "objek": "BR-0412",
+  "catatan": "disetujui pemilik"
+ },
+ {
+  "waktu": "2026-12-05T13:30:00+07:00",
+  "pelaku": "Pak S",
+  "peran": "penasihat",
+  "aksi": "lihat_berkas_anonim",
+  "objek": "BR-0412",
+  "catatan": "sampel tinjauan, tanpa nama dan HP"
+ },
+ {
+  "waktu": "2026-12-05T16:14:00+07:00",
+  "pelaku": "Pak A",
+  "peran": "pemilik",
+  "aksi": "beri_izin",
+  "objek": "Lembaga Z",
+  "catatan": "IZN-0412-01, 6 bulan"
+ },
+ {
+  "waktu": "2026-12-07T09:02:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "lihat_berkas",
+  "objek": "BR-0412",
+  "catatan": "dalam cakupan izin"
+ },
+ {
+  "waktu": "2026-12-07T09:20:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "minta_pembaruan",
+  "objek": "BR-0412",
+  "catatan": "surat keterangan waris RT"
+ },
+ {
+  "waktu": "2026-12-08T19:40:00+07:00",
+  "pelaku": "Bu R",
+  "peran": "pendamping",
+  "aksi": "unggah_dokumen",
+  "objek": "BR-0412",
+  "catatan": "foto surat RT"
+ },
+ {
+  "waktu": "2026-12-09T10:00:00+07:00",
+  "pelaku": "Sistem",
+  "peran": "sistem",
+  "aksi": "undi_sampel_survei",
+  "objek": "LZ-RLH-2026-01",
+  "catatan": "5 dari 25, BR-0412 terpilih"
+ },
+ {
+  "waktu": "2026-12-09T18:45:00+07:00",
+  "pelaku": "Pak A",
+  "peran": "pemilik",
+  "aksi": "setujui_jadwal_survei",
+  "objek": "BR-0412",
+  "catatan": "alamat lengkap dibuka untuk Mas V"
+ },
+ {
+  "waktu": "2026-12-09T18:46:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "lihat_alamat",
+  "objek": "BR-0412",
+  "catatan": "akses alamat tercatat"
+ },
+ {
+  "waktu": "2026-12-11T10:40:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "tandai_diterima",
+  "objek": "BR-0412",
+  "catatan": "hasil survei sesuai"
+ },
+ {
+  "waktu": "2026-12-13T14:00:00+07:00",
+  "pelaku": "Bu K",
+  "peran": "admin_lembaga",
+  "aksi": "tandai_didanai",
+  "objek": "BR-0412",
+  "catatan": "Rp9.500.000, 2 termin"
+ },
+ {
+  "waktu": "2026-12-25T11:20:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "setujui_tahap",
+  "objek": "BR-0412",
+  "catatan": "tahap 1"
+ },
+ {
+  "waktu": "2027-01-09T10:05:00+07:00",
+  "pelaku": "Mas V",
+  "peran": "verifikator",
+  "aksi": "setujui_tahap",
+  "objek": "BR-0412",
+  "catatan": "tahap 2"
+ },
+ {
+  "waktu": "2027-01-11T08:00:00+07:00",
+  "pelaku": "Bu K",
+  "peran": "admin_lembaga",
+  "aksi": "unduh_laporan",
+  "objek": "LZ-RLH-2026-01",
+  "catatan": "laporan program PDF dan CSV"
+ }
+]

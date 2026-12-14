@@ -1,0 +1,31 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "tahap": 1,
+  "waktu": "2026-12-04T09:15:00+07:00",
+  "pemeriksa": {
+    "nama": "Pak T",
+    "peran": "tukang lokal",
+    "diinput_oleh": "Bu R"
+  },
+  "pertanyaan": [
+    {
+      "cek": "Rangka atap masih bisa dipakai sebagian?",
+      "jawaban": "ya"
+    },
+    {
+      "cek": "Ada usuk lapuk yang harus diganti?",
+      "jawaban": "ya, 4 batang"
+    },
+    {
+      "cek": "Ada kuda-kuda retak atau melendut?",
+      "jawaban": "tidak"
+    },
+    {
+      "cek": "Perlu ahli datang sebelum dikerjakan?",
+      "jawaban": "tidak"
+    }
+  ],
+  "foto": "A06_foto/07_checklist_tukang_rangka.jpg",
+  "dampak_ke_rab": "volume usuk menjadi 6-8 batang (4 ganti + cadangan)"
+}

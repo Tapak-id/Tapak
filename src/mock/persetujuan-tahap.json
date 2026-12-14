@@ -1,0 +1,33 @@
+{
+  "_catatan": "CONTOH - DATA FIKTIF untuk proposal. Bukan data warga sungguhan.",
+  "id_berkas": "BR-0412",
+  "persetujuan": [
+    {
+      "tahap": 1,
+      "oleh": "Mas V (verifikator)",
+      "waktu": "2026-12-25T11:20:00+07:00",
+      "cara": "tinjau foto, tanpa kunjungan",
+      "cek_otomatis": {
+        "jarak_dari_foto_awal_m": 12,
+        "batas_m": 50,
+        "waktu_setelah_didanai": true
+      },
+      "realisasi_rp": 5603000,
+      "hasil": "disetujui",
+      "memicu": "termin 2 siap cair"
+    },
+    {
+      "tahap": 2,
+      "oleh": "Mas V (verifikator)",
+      "waktu": "2027-01-09T10:05:00+07:00",
+      "cara": "tinjau foto, tanpa kunjungan",
+      "cek_otomatis": {
+        "jarak_dari_foto_awal_m": 9,
+        "batas_m": 50,
+        "waktu_setelah_didanai": true
+      },
+      "realisasi_rp": 3697000,
+      "hasil": "disetujui"
+    }
+  ]
+}
