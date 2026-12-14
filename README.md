@@ -1,43 +1,31 @@
-# TAPAK, frontend
+# Tapak
 
-Aplikasi web untuk perbaikan rumah bertahap: pemilik rumah, pendamping, dan lembaga pendana.
-Domain produksi: **trytapak.com**. Bagian dari microservice: frontend (repo ini, Next.js), backend (Go), dan AI (Python).
-
-## Menjalankan
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm test           # tes mesin hitung
-npm run lint && npm run typecheck && npm run build
-```
-
-Tanpa backend, aplikasi memakai data demo (`NEXT_PUBLIC_USE_MOCK=true`). Salin `.env.example` ke `.env` untuk mengubah.
-
-## Docker
-
-```bash
-docker compose up -d --build
-```
-
-Image memakai build standalone Next.js dan user non-root. Alamat backend dan AI (`API_INTERNAL_URL`, `AI_INTERNAL_URL`) dibaca **saat build** karena dipakai rewrite `/api/v1/*`, jadi berikan sebagai build arg. Semua service bergabung lewat jaringan docker `tapak`. Reverse proxy (TLS untuk trytapak.com) berada di luar repo ini.
-
-## Struktur
+Platform perbaikan rumah bertahap: pemilik rumah, pendamping, dan lembaga pendana dalam satu alur. Domain: **trytapak.com**.
 
 | Folder | Isi |
 |---|---|
-| `src/app/(app)` | Layar HP pemilik rumah dan pendamping (390 px) |
-| `src/app/lembaga` | Dashboard desktop lembaga |
-| `src/components` | Komponen desain (maskot, layar HP, shell desktop, foto) |
-| `src/lib/engine` | Mesin hitung: harga, RAB rentang, kriteria, urutan prioritas, dana, kualitas foto |
-| `src/lib/geo.ts`, `confidence.ts` | Cek lokasi foto 50 m, aturan tampil keyakinan AI |
-| `src/mock` | Data demo (fiktif) sampai backend siap |
+| `frontend/` | Next.js 15 (App Router, Tailwind v4). Landing, alur pemilik rumah, pendamping, dan dashboard lembaga |
+| `backend/` | FastAPI (modular monolith) + worker Celery, PostgreSQL/PostGIS, Redis. Lihat `backend/README.md` dan `backend/API.md` |
+| `deploy/` | Konfigurasi Caddy (HTTPS otomatis) |
+| `.github/workflows/` | CI (lint, tes, build) dan deploy ke VPS |
 
-## Prinsip yang dipakai kode
+## Menjalankan lokal
 
-- Angka tidak ditulis tetap di kode. Harga satuan, volume, plafon, ambang, dan jenis pekerjaan berasal dari tabel yang diisi Tim dan Lembaga.
-- Rentang biaya: batas bawah = harga termurah x volume minimum; batas atas = harga termahal x volume dengan cadangan.
-- Keyakinan AI: 0,75 ke atas tampil "AI melihat"; 0,50–0,74 tampil sebagai pertanyaan; di bawah 0,50 tidak ditampilkan dan dicek tukang di lokasi. Skor tidak ditampilkan ke pemilik.
-- Foto dengan rata-rata kecerahan di bawah 60 dari 255 ditolak di perangkat.
-- Foto sesudah harus dalam 50 m dari foto awal (jarak + akurasi GPS kedua foto). Di luar itu masuk tinjauan verifikator.
-- Aplikasi tidak memegang uang dan tidak membuat skor kredit. Berkas adalah dokumentasi, bukan keputusan layak atau tidak.
+```bash
+# backend
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8080
+
+# frontend (terminal lain)
+cd frontend && npm ci && NEXT_PUBLIC_USE_MOCK=false API_INTERNAL_URL=http://localhost:8080 npm run dev
+```
+
+Tanpa backend, frontend jalan dengan data contoh (`NEXT_PUBLIC_USE_MOCK=true`).
+
+## Deploy (VPS + Docker)
+
+1. Arahkan DNS `trytapak.com` dan `www` ke IP VPS. Pasang Docker dan Compose.
+2. Di VPS: `git clone <repo> ~/tapak && cd ~/tapak && cp .env.example .env`, isi `.env` (kata sandi database, `TAPAK_SECRET` acak).
+3. `docker compose up -d --build`. Caddy mengurus sertifikat HTTPS sendiri; hanya port 80/443 yang terbuka.
+4. Otomatis tiap push ke `main`: tambahkan secret repo `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`. Workflow Deploy berjalan setelah CI lolos.
+
+Catatan: pengiriman SMS OTP belum tersambung ke gateway. Selama `TAPAK_ENV=production`, kode OTP tidak dikembalikan di respons, jadi login belum bisa dipakai di produksi sampai gateway tersambung. Untuk uji coba pakai `TAPAK_ENV=staging`.

@@ -1,21 +1,95 @@
-# Frontend saja. Backend (Go) dan AI (Python) ada di repo masing-masing dan
-# bergabung lewat jaringan docker "tapak" yang sama.
+# Stack production Tapak: frontend (Next.js), backend (FastAPI) + worker (Celery), PostgreSQL/PostGIS, Redis,
+# dan Caddy (HTTPS otomatis). Hanya Caddy yang membuka port ke luar (80/443).
+# Salin .env.example menjadi .env lalu isi, kemudian: docker compose up -d --build
+name: tapak
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql+psycopg://tapak:${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}@db:5432/tapak
+  REDIS_URL: redis://redis:6379/0
+  UPLOAD_DIR: /data/uploads
+  TAPAK_SECRET: ${TAPAK_SECRET:?isi TAPAK_SECRET di .env}
+  TAPAK_ENV: ${TAPAK_ENV:-production}
+  TAPAK_WORKER: celery
+  TAPAK_ENGINE: ${TAPAK_ENGINE:-simulasi}
+  CORS_ORIGINS: https://${DOMAIN:-trytapak.com}
+
 services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tapak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
+      POSTGRES_DB: tapak
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tapak -d tapak"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [tapak]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [tapak]
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment: *api-env
+    volumes: [uploads:/data/uploads]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [tapak]
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    environment: *api-env
+    volumes: [uploads:/data/uploads]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    networks: [tapak]
+
   frontend:
     build:
-      context: .
+      context: ./frontend
       args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://trytapak.com}
-        NEXT_PUBLIC_USE_MOCK: ${NEXT_PUBLIC_USE_MOCK:-true}
-        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://backend:8080}
-        AI_INTERNAL_URL: ${AI_INTERNAL_URL:-http://ai:8000}
-    container_name: tapak_frontend
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN:-trytapak.com}
+        NEXT_PUBLIC_USE_MOCK: ${NEXT_PUBLIC_USE_MOCK:-false}
+        API_INTERNAL_URL: http://api:8000
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3000:3000"
+    depends_on: [api]
+    networks: [tapak]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN:-trytapak.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, api]
     networks: [tapak]
 
 networks:
   tapak:
     name: tapak
-    external: false
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:
