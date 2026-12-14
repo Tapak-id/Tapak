@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { ASSET } from "./assets";
 
 /**
- * Rumput di bawah hero. Dua jalur:
+
  *  1. Bila video/gambar di public/landing tersedia: WebGL chroma-key, bingkai dipilih oleh posisi kursor.
  *  2. Bila tidak: rumput prosedural di canvas 2D yang merunduk mengikuti kursor.
  * prefers-reduced-motion: gambar diam saja. Tanpa canvas: pita gradien hijau dari CSS.
@@ -18,12 +18,10 @@ void main(){gl_FragColor=mix(key(a),key(b),m);}`;
 
 export default function Grass({ cursor, className = "", seed = 1 }: Props) {
   const glRef = useRef<HTMLCanvasElement>(null);
-  const cvRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const glCv = glRef.current;
-    const cv2 = cvRef.current;
-    if (!glCv || !cv2) return;
+    if (!glCv) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let dead = false;
@@ -36,55 +34,6 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
       cv.height = Math.max(1, Math.round(r.height * dpr));
       return { w: cv.width, h: cv.height, dpr };
     };
-
-    function procedural() {
-      const cv = cv2!;
-      cv.style.display = "block";
-      const ctx = cv.getContext("2d");
-      if (!ctx) return;
-      let { w, h } = size(cv);
-      const rnd = (() => { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); })();
-      type Blade = { x: number; len: number; ph: number; hue: number; tip: boolean; wd: number };
-      const make = (): Blade[] => Array.from({ length: 520 }, () => ({
-        x: rnd(), len: 0.28 + rnd() * 0.62, ph: rnd() * 6.28, hue: rnd(), tip: rnd() > 0.82, wd: 0.7 + rnd() * 1.1,
-      })).sort((a, b) => a.len - b.len);
-      let blades = make();
-      let sx = 0.5;
-      const draw = (t: number) => {
-        const rect = cv.getBoundingClientRect();
-        const cx = (cursor.current.x - rect.left) / Math.max(1, rect.width);
-        sx += ((reduce ? 0.5 : cx) - sx) * 0.08;
-        ctx.clearRect(0, 0, w, h);
-        for (const b of blades) {
-          const bx = b.x * w;
-          const base = h + 4;
-          const top = base - b.len * h * 0.5 * (0.55 + 0.45 * Math.sin(b.x * 3.1 + 1));
-          const near = Math.max(0, 1 - Math.abs(b.x - sx) * 3.2);
-          const lean = reduce ? 0 : (sx - b.x) * 0.55 * near * h * 0.35 + Math.sin(t / 900 + b.ph + b.x * 6) * h * 0.02;
-          const g = ctx.createLinearGradient(0, base, 0, top);
-          g.addColorStop(0, `hsl(${150 + b.hue * 12} 62% ${16 + b.hue * 6}%)`);
-          g.addColorStop(1, `hsl(${128 + b.hue * 20} 58% ${36 + b.hue * 16}%)`);
-          ctx.strokeStyle = g;
-          ctx.lineWidth = b.wd * (w / 1440) * 3.2;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(bx, base);
-          ctx.quadraticCurveTo(bx + lean * 0.3, (base + top) / 2, bx + lean, top);
-          ctx.stroke();
-          if (b.tip) {
-            ctx.fillStyle = "#FFD27A";
-            ctx.beginPath();
-            ctx.arc(bx + lean, top, (w / 1440) * 3.4, 0, 6.3);
-            ctx.fill();
-          }
-        }
-        if (!reduce) raf = requestAnimationFrame(draw);
-      };
-      const onResize = () => { ({ w, h } = size(cv)); blades = make(); if (reduce) draw(0); };
-      addEventListener("resize", onResize);
-      cleanups.push(() => removeEventListener("resize", onResize));
-      draw(0);
-    }
 
     async function webgl(): Promise<boolean> {
       const cv = glCv!;
@@ -180,7 +129,7 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
       let ok = false;
       try { ok = await webgl(); } catch { ok = false; }
       if (ok) glCv.style.display = "block";
-      else if (!dead) procedural();
+      else if (!dead) glCv.parentElement?.classList.add("band");
     })();
 
     return () => { dead = true; cancelAnimationFrame(raf); cleanups.forEach((f) => f()); };
@@ -189,7 +138,6 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
   return (
     <div className={`lp-grass ${className}`} aria-hidden="true">
       <canvas ref={glRef} style={{ display: "none" }} />
-      <canvas ref={cvRef} style={{ display: "none" }} />
-    </div>
+          </div>
   );
 }

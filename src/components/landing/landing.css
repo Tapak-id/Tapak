@@ -134,3 +134,5 @@
   .lp-marquee > div, .lp-wires path { animation: none; }
   .lp-card { transition: none; opacity: 1; transform: none; }
 }
+
+.lp-grass.band { background: linear-gradient(180deg, transparent 0%, transparent 55%, #1f9d55 56%, #0f6b3a 100%); }
