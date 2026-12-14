@@ -3,10 +3,8 @@ import { useEffect, useRef } from "react";
 import { ASSET } from "./assets";
 
 /**
-
- *  1. Bila video/gambar di public/landing tersedia: WebGL chroma-key, bingkai dipilih oleh posisi kursor.
- *  2. Bila tidak: rumput prosedural di canvas 2D yang merunduk mengikuti kursor.
- * prefers-reduced-motion: gambar diam saja. Tanpa canvas: pita gradien hijau dari CSS.
+ * Rumput di bawah hero: WebGL chroma-key dari video angin; bingkai dipilih oleh posisi kursor.
+ * Gambar diam dipakai dulu dan saat reduced-motion. Bila aset/WebGL gagal: pita gradien hijau dari CSS.
  */
 type Props = { cursor: React.MutableRefObject<{ x: number; y: number }>; className?: string; seed?: number };
 
