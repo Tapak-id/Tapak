@@ -2,10 +2,10 @@
   "name": "TAPAK",
   "short_name": "TAPAK",
   "description": "Perbaikan rumah bertahap dengan catatan milik pemilik rumah",
-  "start_url": "/rumah",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0f5c5a",
+  "theme_color": "#0b1f6b",
   "lang": "id",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

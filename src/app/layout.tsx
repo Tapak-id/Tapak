@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: { title: "TAPAK", description: "Perbaikan rumah bertahap, dengan catatan yang dimiliki pemilik rumah.", url: site, locale: "id_ID", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0f5c5a", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b1f6b", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
