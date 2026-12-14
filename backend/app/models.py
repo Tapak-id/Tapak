@@ -284,3 +284,35 @@ class Receipt(Base):
     offer_total: Mapped[int] = mapped_column(Integer)
     path: Mapped[str] = mapped_column(String(255))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class PhotoPrint(Base):
+    """Sidik jari foto untuk mendeteksi unggahan ganda, juga antar rumah (mencegah klaim ganda)."""
+    __tablename__ = "photo_prints"
+    photo_id: Mapped[int] = mapped_column(ForeignKey("photos.id"), primary_key=True)
+    home_id: Mapped[int] = mapped_column(ForeignKey("homes.id"), index=True)
+    sha: Mapped[str] = mapped_column(String(64), index=True)
+    dhash: Mapped[str] = mapped_column(String(16))
+    informatif: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class AiCheck(Base):
+    """Pertimbangan AI atas tahap (banding sebelum/sesudah). Hanya saran untuk verifikator, bukan keputusan."""
+    __tablename__ = "ai_checks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    stage_id: Mapped[int] = mapped_column(ForeignKey("stages.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))
+    result: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class HomeDocument(Base):
+    """Dokumen pendukung (surat keterangan, status tanah). Hanya jenis dan hasil baca minimal yang disimpan, bukan nomor atau nama."""
+    __tablename__ = "home_documents"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    home_id: Mapped[int] = mapped_column(ForeignKey("homes.id"), index=True)
+    jenis: Mapped[str] = mapped_column(String(30))
+    path: Mapped[str] = mapped_column(String(255))
+    hasil: Mapped[dict] = mapped_column(JSON)
+    perlu_tinjau: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

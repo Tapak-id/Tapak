@@ -34,8 +34,11 @@ from .models import (
     AccessLog,
     Application,
     Consent,
+    AiCheck,
     Disbursement,
     Home,
+    HomeDocument,
+    Photo,
     Inspection,
     Otp,
     Program,
@@ -727,3 +730,75 @@ def funder_access_log(user: User = Depends(require_role("pendana")), db: Session
         {"waktu": l.at, "pelaku": users[l.user_id].org or users[l.user_id].name, "peran": users[l.user_id].role, "aksi": l.action, "objek": codes[l.home_id]}
         for l in logs
     ]
+
+
+DOKUMEN_JENIS = ("surat_keterangan", "status_tanah", "bukti_transfer")
+
+
+@router.get("/stages/{stage_id}/ai-check")
+def stage_ai_check(stage_id: int, user: User = Depends(require_role("pendana", "pemeriksa")), db: Session = Depends(get_db)):
+    """Saran AI atas banding sebelum-sesudah. Hanya masukan untuk peninjau; keputusan tetap di manusia."""
+    stage = stage_for(db, stage_id)
+    home_access(db, stage.plan.home_id, user)
+    c = db.scalar(select(AiCheck).where(AiCheck.stage_id == stage.id, AiCheck.kind == "banding").order_by(AiCheck.id.desc()))
+    return c.result if c else {"tersedia": False}
+
+
+@router.get("/funder/stages")
+def funder_stage_queue(user: User = Depends(require_role("pendana", "pemeriksa")), db: Session = Depends(get_db)):
+    """Antrean tahap yang menunggu verifikasi, hanya dari berkas yang izinnya masih berlaku."""
+    out = []
+    rows = db.scalars(select(Stage).where(Stage.status == "diajukan").order_by(Stage.id)).all()
+    for st in rows:
+        hid = st.plan.home_id
+        if not active_consent(db, hid, fid(user)):
+            continue
+        home = db.get(Home, hid)
+        photos = db.scalars(select(Photo).where(Photo.stage_id == st.id).order_by(Photo.id)).all()
+        ai = db.scalar(select(AiCheck).where(AiCheck.stage_id == st.id, AiCheck.kind == "banding").order_by(AiCheck.id.desc()))
+        out.append({
+            "stage": stage_out(st),
+            "home_id": hid,
+            "code": home.code,
+            "photos": [{"id": p.id, "kind": p.kind, "distance_m": p.distance_m, "location_ok": p.location_ok, "time_ok": p.time_ok} for p in photos],
+            "ai": ai.result if ai else {"tersedia": False},
+        })
+    return out
+
+
+@router.post("/homes/{home_id}/documents", status_code=201)
+async def upload_document(
+    home_id: int,
+    jenis: str = Form(...),
+    file: UploadFile = File(...),
+    user: User = Depends(require_role(*OWNER_ROLES)),
+    db: Session = Depends(get_db),
+):
+    own_home(db, home_id, user)
+    if jenis == "ktp":
+        raise HTTPException(422, "KTP tidak diproses di sini. Serahkan langsung kepada lembaga.")
+    if jenis not in DOKUMEN_JENIS:
+        raise HTTPException(422, "Jenis dokumen tidak dikenal")
+    path, _ = await save_upload(file, check_brightness=False)
+    hasil: dict = {"tersedia": False}
+    tinjau = True
+    if ai_client.aktif():
+        try:
+            out = await asyncio.to_thread(ai_client.baca_dokumen, Path(path).read_bytes(), jenis)
+            d = out.get("data") or {}
+            hasil = {"tersedia": True, "terbaca": out.get("terbaca"), "peringatan": out.get("peringatan", []),
+                     "jenis_terdeteksi": d.get("jenis") or d.get("jenis_dokumen")}
+            tinjau = bool(out.get("perlu_tinjau", True))
+        except Exception:
+            hasil = {"tersedia": False}
+    doc = HomeDocument(home_id=home_id, jenis=jenis, path=path, hasil=hasil, perlu_tinjau=tinjau)
+    db.add(doc)
+    db.commit()
+    return {"id": doc.id, "jenis": jenis, "hasil": hasil, "perlu_tinjau": tinjau}
+
+
+@router.get("/homes/{home_id}/documents")
+def list_documents(home_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    home_access(db, home_id, user)
+    docs = db.scalars(select(HomeDocument).where(HomeDocument.home_id == home_id).order_by(HomeDocument.id)).all()
+    return [{"id": d.id, "jenis": d.jenis, "hasil": d.hasil, "perlu_tinjau": d.perlu_tinjau, "created_at": d.created_at} for d in docs]

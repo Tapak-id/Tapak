@@ -36,3 +36,17 @@ def baca_dokumen(data: bytes, jenis: str) -> dict:
                    headers=_headers(), timeout=float(os.getenv("TAPAK_AI_TIMEOUT", "60")))
     r.raise_for_status()
     return r.json()
+
+
+def banding(sebelum: bytes, sesudah: bytes, bagian: str) -> dict | None:
+    """Hasil /v1/before-after, atau None bila layanan tidak tersedia (saran saja, tidak menghalangi pengajuan)."""
+    if not aktif():
+        return None
+    try:
+        r = httpx.post(_url("/v1/before-after"), data={"bagian": bagian},
+                       files={"sebelum": ("a.jpg", sebelum, "image/jpeg"), "sesudah": ("b.jpg", sesudah, "image/jpeg")},
+                       headers=_headers(), timeout=float(os.getenv("TAPAK_AI_TIMEOUT", "60")))
+        r.raise_for_status()
+        return r.json()
+    except Exception:
+        return None

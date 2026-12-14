@@ -15,12 +15,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import ai_client, dana
+from . import ai_client, dana, fingerprint
 from .confidence import split_findings
 from .config import konfig, tabel_harga
 from .db import Base, SessionLocal, engine, get_db
 from .geo import GeoPoint, check_location
-from .models import AccessLog, Assessment, Consent, Disbursement, Home, Organization, Photo, Program, Region, Stage, User
+from .models import AccessLog, AiCheck, Assessment, Consent, Disbursement, Home, Organization, Photo, PhotoPrint, Program, Region, Stage, User
 from .pdf import render_berkas
 from .services import AnalysisError, run_analysis, validate_ready
 from .notify import add_version, notify, notify_funders_of_home
@@ -402,6 +402,25 @@ async def save_upload(file: UploadFile, check_brightness: bool = True):
     return str(path), round(brightness, 1)
 
 
+def cek_ganda(db: Session, data: bytes, home_id: int, stage_id: int | None, kind: str) -> dict:
+    """Tolak foto yang sama dengan foto lain. Aturan: foto sesudah tidak boleh sama dengan foto mana pun; foto lain tidak boleh sama dengan
+    foto rumah lain atau foto bukti tahap lain. Foto sebelum boleh memakai ulang foto kondisi rumah yang sama (itu alurnya)."""
+    fp = fingerprint.hitung(data)
+    for pr in db.scalars(select(PhotoPrint).order_by(PhotoPrint.photo_id.desc()).limit(5000)):
+        if not fingerprint.sama(fp, {"sha": pr.sha, "dhash": pr.dhash, "informatif": pr.informatif}):
+            continue
+        ph = db.get(Photo, pr.photo_id)
+        beda_rumah = pr.home_id != home_id
+        stage_lain = ph is not None and ph.stage_id is not None and ph.stage_id != stage_id
+        if kind == "sesudah" or beda_rumah or stage_lain:
+            raise HTTPException(422, "Foto ini sama dengan foto yang sudah pernah diunggah. Ambil foto baru di tempat yang sama.")
+    return fp
+
+
+def simpan_sidik(db: Session, photo: Photo, fp: dict):
+    db.add(PhotoPrint(photo_id=photo.id, home_id=photo.home_id, sha=fp["sha"], dhash=fp["dhash"], informatif=fp["informatif"]))
+
+
 def parse_taken(value: str | None):
     if not value:
         return None
@@ -448,7 +467,14 @@ async def upload_photo(
     taken = parse_taken(taken_at)
     loc, time_ok = verify_photo(GeoPoint(home.lat, home.lng, home.accuracy_m), lat, lng, accuracy_m, taken, offline, db)
     path, brightness = await save_upload(file)
+    try:
+        fp = cek_ganda(db, Path(path).read_bytes(), home_id, None, kind)
+    except HTTPException:
+        Path(path).unlink(missing_ok=True)
+        raise
     for old in db.scalars(select(Photo).where(Photo.home_id == home_id, Photo.kind == kind, Photo.stage_id.is_(None))).all():
+        for pr in db.scalars(select(PhotoPrint).where(PhotoPrint.photo_id == old.id)).all():
+            db.delete(pr)
         db.delete(old)
     photo = Photo(
         home_id=home_id, kind=kind, path=path, lat=lat, lng=lng, accuracy_m=accuracy_m,
@@ -457,6 +483,8 @@ async def upload_photo(
         offline=offline, client_id=client_id,
     )
     db.add(photo)
+    db.flush()
+    simpan_sidik(db, photo, fp)
     db.commit()
     return photo_out(photo)
 
@@ -537,6 +565,14 @@ def access_log(home_id: int, user: User = Depends(require_role("pemilik")), db: 
     return [{"at": l.at, "action": l.action, "by": users[l.user_id].org or users[l.user_id].name} for l in logs]
 
 
+def bagian_tahap(stage: Stage) -> str:
+    n = stage.name.lower()
+    for kata, area in (("atap", "atap"), ("dinding", "dinding"), ("lantai", "lantai"), ("jamban", "kamar_mandi"), ("kamar mandi", "kamar_mandi"), ("septik", "kamar_mandi")):
+        if kata in n:
+            return area
+    return "bangunan"
+
+
 def get_stage(db: Session, stage_id: int) -> Stage:
     stage = db.get(Stage, stage_id)
     if not stage:
@@ -578,6 +614,11 @@ async def stage_photo(
         return photo_out(dup)
     loc, time_ok = verify_photo(baseline, lat, lng, accuracy_m, parse_taken(taken_at), offline, db)
     path, brightness = await save_upload(file)
+    try:
+        fp = cek_ganda(db, Path(path).read_bytes(), home.id, stage.id, kind)
+    except HTTPException:
+        Path(path).unlink(missing_ok=True)
+        raise
     photo = Photo(
         home_id=home.id, stage_id=stage.id, kind=kind, path=path, lat=lat, lng=lng, accuracy_m=accuracy_m,
         distance_m=loc["distance_m"], budget_m=loc["budget_m"], brightness=brightness,
@@ -587,6 +628,8 @@ async def stage_photo(
     if stage.status in ("belum", "ditolak"):
         stage.status = "dikerjakan"
     db.add(photo)
+    db.flush()
+    simpan_sidik(db, photo, fp)
     db.commit()
     return photo_out(photo)
 
@@ -603,6 +646,13 @@ def submit_stage(stage_id: int, user: User = Depends(require_role(*OWNER_ROLES))
         raise HTTPException(400, "Butuh foto sebelum dan sesudah yang lolos verifikasi lokasi, waktu, dan kualitas")
     stage.status = "diajukan"
     stage.note = None
+    sebelum = max((p for p in photos if p.kind == "sebelum" and p.location_ok and p.time_ok), key=lambda p: p.id)
+    sesudah = max((p for p in photos if p.kind == "sesudah" and p.location_ok and p.time_ok), key=lambda p: p.id)
+    try:
+        banding = ai_client.banding(Path(sebelum.path).read_bytes(), Path(sesudah.path).read_bytes(), bagian_tahap(stage))
+    except OSError:
+        banding = None
+    db.add(AiCheck(stage_id=stage.id, kind="banding", result=banding or {"tersedia": False}))
     notify_funders_of_home(db, home.id, f"Berkas {home.code} mengajukan verifikasi: {stage.name}.")
     db.add(AccessLog(home_id=home.id, user_id=user.id, action=f"mengajukan verifikasi: {stage.name}"))
     db.commit()

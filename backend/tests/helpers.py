@@ -1,16 +1,23 @@
 import io
+import itertools
+import random
 from datetime import datetime, timezone
 
 from PIL import Image
 
 LAT, LNG = -6.2615, 106.8431
+_n = itertools.count(1)
 
 
 def image_bytes(seed: int = 0, dark: bool = False):
-    base = 10 if dark else 150
-    img = Image.new("RGB", (64, 64), (base + seed % 50, base + 20, base + 30))
+    """Gambar uji berpola acak yang unik tiap panggilan (supaya pemeriksaan foto ganda tidak menolak data uji)."""
+    rng = random.Random(next(_n) * 7919 + seed)
+    lo, hi = (3, 25) if dark else (110, 200)
+    small = Image.new("L", (9, 8))
+    small.putdata([rng.randint(lo, hi) for _ in range(72)])
+    img = small.resize((96, 96), Image.NEAREST).convert("RGB")
     buf = io.BytesIO()
-    img.save(buf, "JPEG")
+    img.save(buf, "PNG")
     return buf.getvalue()
 
 
