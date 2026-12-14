@@ -58,7 +58,7 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
         for (const b of blades) {
           const bx = b.x * w;
           const base = h + 4;
-          const top = base - b.len * h * (0.55 + 0.45 * Math.sin(b.x * 3.1 + 1));
+          const top = base - b.len * h * 0.5 * (0.55 + 0.45 * Math.sin(b.x * 3.1 + 1));
           const near = Math.max(0, 1 - Math.abs(b.x - sx) * 3.2);
           const lean = reduce ? 0 : (sx - b.x) * 0.55 * near * h * 0.35 + Math.sin(t / 900 + b.ph + b.x * 6) * h * 0.02;
           const g = ctx.createLinearGradient(0, base, 0, top);
@@ -116,43 +116,20 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         return t!;
       };
-      const frames: WebGLTexture[] = [];
 
-      // Gambar diam selalu dicoba dulu.
+      // Gambar diam lebih dulu, lewat shader yang sama.
       const still = await new Promise<HTMLImageElement | null>((res) => {
         const im = new Image();
+        im.crossOrigin = "anonymous";
         im.onload = () => res(im);
         im.onerror = () => res(null);
         im.src = ASSET.still;
       });
       if (!still || dead) return false;
-      frames.push(tex(still));
-
-      if (!reduce) {
-        // Ambil ±40 bingkai dari video angin (diputar sekali, tersembunyi).
-        try {
-          const vid = document.createElement("video");
-          vid.muted = true; vid.playsInline = true; vid.preload = "auto"; vid.src = ASSET.video;
-          await new Promise<void>((ok, no) => { vid.onloadeddata = () => ok(); vid.onerror = () => no(); });
-          const c = document.createElement("canvas");
-          c.width = 1440; c.height = 617;
-          const c2 = c.getContext("2d")!;
-          const N = 40;
-          const step = Math.max(0.01, (vid.duration - 0.12) / N);
-          const got: WebGLTexture[] = [];
-          for (let i = 0; i < N && !dead; i++) {
-            vid.currentTime = 0.12 + i * step;
-            await new Promise<void>((ok) => { vid.onseeked = () => ok(); });
-            c2.drawImage(vid, 0, 0, c.width, c.height);
-            got.push(tex(c));
-          }
-          if (got.length) { frames.length = 0; frames.push(...got); }
-        } catch { /* tetap pakai gambar diam */ }
-      }
-      if (dead) return true;
+      const frames: WebGLTexture[] = [tex(still)];
       const ua = gl.getUniformLocation(pr, "a"), ub = gl.getUniformLocation(pr, "b"), um = gl.getUniformLocation(pr, "m");
       gl.uniform1i(ua, 0); gl.uniform1i(ub, 1);
-      let sx = 0.5;
+      let sx = 0.5, looping = false;
       const draw = (t: number) => {
         const { w, h } = size(cv);
         gl.viewport(0, 0, w, h);
@@ -161,16 +138,41 @@ export default function Grass({ cursor, className = "", seed = 1 }: Props) {
         const rect = cv.getBoundingClientRect();
         const cx = (cursor.current.x - rect.left) / Math.max(1, rect.width);
         sx += ((frames.length < 2 || reduce ? 0.5 : cx) - sx) * 0.08;
-        const idle = reduce ? 0 : (Math.sin(t / 1900) + Math.sin(t / 3100 + 2)) * 0.045;
-        const f = Math.min(1, Math.max(0, sx + idle)) * (frames.length - 1);
+        const idle = reduce ? 0 : (Math.sin(t / 1900) + Math.sin(t / 3100 + 2)) * 0.09;
+        const f = Math.min(1, Math.max(0, sx + idle * (1 - Math.abs(sx - 0.5) * 1.2))) * (frames.length - 1);
         const i0 = Math.floor(f), i1 = Math.min(frames.length - 1, i0 + 1);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, frames[i0]);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, frames[i1]);
         gl.uniform1f(um, f - i0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        if (!reduce && frames.length > 1) raf = requestAnimationFrame(draw);
+        if (looping) raf = requestAnimationFrame(draw);
       };
       draw(0);
+      const onResize = () => draw(performance.now());
+      addEventListener("resize", onResize);
+      cleanups.push(() => removeEventListener("resize", onResize));
+
+      if (!reduce) {
+        // Putar video angin sekali (tersembunyi), simpan bingkai tiap ±0,12 dtk sebagai tekstur 1440×617.
+        (async () => {
+          try {
+            const vid = document.createElement("video");
+            vid.crossOrigin = "anonymous"; vid.muted = true; vid.playsInline = true; vid.preload = "auto"; vid.src = ASSET.video;
+            await new Promise<void>((ok, no) => { vid.onloadeddata = () => ok(); vid.onerror = () => no(); });
+            const c = document.createElement("canvas");
+            c.width = 1440; c.height = 617;
+            const c2 = c.getContext("2d")!;
+            const got: WebGLTexture[] = [];
+            for (let t = 0; t < vid.duration - 0.02 && !dead; t += 0.12) {
+              vid.currentTime = t;
+              await new Promise<void>((ok) => { vid.onseeked = () => ok(); });
+              c2.drawImage(vid, 0, 0, c.width, c.height);
+              got.push(tex(c));
+            }
+            if (got.length > 1 && !dead) { frames.length = 0; frames.push(...got); looping = true; raf = requestAnimationFrame(draw); }
+          } catch { /* tetap gambar diam */ }
+        })();
+      }
       return true;
     }
 

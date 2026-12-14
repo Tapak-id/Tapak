@@ -1,18 +1,27 @@
 "use client";
+import "@fontsource/newsreader/300.css";
+import "@fontsource-variable/geist/index.css";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { Brand } from "../Mascot";
 import Cards from "./Cards";
 import Dashboard from "./Dashboard";
 import Grass from "./Grass";
 import "./landing.css";
 
-const AUDIENCE = ["Pemilik rumah", "Pendamping RT/PKK", "Lembaga zakat", "Program CSR", "Pemerintah daerah", "Ahli sipil", "Tukang lokal"];
+const LOGOS: [string, React.ReactNode][] = [
+  ["Pemilik rumah", <path key="a" d="M3 11l9-8 9 8v9H3z" />],
+  ["Pendamping", <circle key="b" cx="12" cy="12" r="8" />],
+  ["Lembaga zakat", <path key="c" d="M12 3l9 16H3z" />],
+  ["Program CSR", <rect key="d" x="4" y="4" width="16" height="16" rx="3" />],
+  ["Pemda", <path key="e" d="M12 3l3 6 6 1-4.5 4 1.5 6-6-3-6 3 1.5-6L3 10l6-1z" />],
+  ["Ahli sipil", <path key="f" d="M4 20V8l8-4 8 4v12M9 20v-6h6v6" />],
+];
 
 export default function Landing() {
   const cursor = useRef({ x: 0, y: 0 });
   const hero = useRef<HTMLElement>(null);
-  const dash = useRef<HTMLDivElement>(null);
+  const tilt = useRef<HTMLDivElement>(null);
+  const grass = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     cursor.current = { x: innerWidth / 2, y: innerHeight / 2 };
@@ -20,19 +29,16 @@ export default function Landing() {
     let rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
     const mv = (e: PointerEvent) => {
       cursor.current = { x: e.clientX, y: e.clientY };
-      const r = hero.current!.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      tx = (e.clientX / innerWidth - 0.5) * 2;
+      ty = (e.clientY / innerHeight - 0.5) * 2;
     };
     const tick = () => {
       rx += (tx - rx) * 0.08; ry += (ty - ry) * 0.08;
-      if (dash.current) dash.current.style.transform = `perspective(1400px) rotateY(${(rx * 4.5).toFixed(2)}deg) rotateX(${(-ry * 4).toFixed(2)}deg)`;
-      hero.current?.style.setProperty("--px", rx.toFixed(3));
-      hero.current?.style.setProperty("--py", ry.toFixed(3));
+      if (tilt.current) tilt.current.style.transform = `perspective(calc(var(--u) * 160)) translateY(calc(var(--u) * ${(ry * -0.5).toFixed(3)})) rotateY(${(rx * 4.5).toFixed(2)}deg) rotateX(${(-ry * 4).toFixed(2)}deg)`;
+      if (grass.current) grass.current.style.transform = `translate(calc(var(--u) * ${(-rx * 1.2).toFixed(3)}), calc(var(--u) * ${(-ry * 0.5).toFixed(3)}))`;
       raf = requestAnimationFrame(tick);
     };
-    addEventListener("pointermove", mv);
-    if (!reduce) raf = requestAnimationFrame(tick);
+    if (!reduce) { addEventListener("pointermove", mv); raf = requestAnimationFrame(tick); }
     return () => { removeEventListener("pointermove", mv); cancelAnimationFrame(raf); };
   }, []);
 
@@ -40,37 +46,36 @@ export default function Landing() {
     <div className="lp">
       <section className="lp-hero" ref={hero}>
         <nav className="lp-nav" aria-label="Utama">
-          <Brand size={30} />
-          <div className="lp-links">
-            <a href="#manfaat">Manfaat</a><a href="#manfaat">Cara kerja</a><a href="#manfaat">Untuk lembaga</a>
-          </div>
-          <div className="lp-nav-cta">
-            <Link href="/lembaga/masuk" className="lp-ghost">Untuk lembaga</Link>
-            <Link href="/masuk" className="lp-btn">Mulai</Link>
-          </div>
+          <Link href="/" className="lp-logo">
+            <i><svg viewBox="0 0 24 24" fill="#1b48e8" aria-hidden="true"><path d="M12 3l7 8h-4.5v6h-5v-6H5z" /></svg></i>Tapak
+          </Link>
+          <div className="lp-links"><a href="#manfaat">Produk</a><a href="#manfaat">Manfaat</a><a href="#manfaat">Solusi</a><a href="#manfaat">Harga</a><a href="#manfaat">Sumber</a></div>
+          <div className="lp-nav-r"><Link href="/lembaga/masuk" className="lp-login">Masuk</Link><Link href="/masuk" className="lp-get">Mulai</Link></div>
         </nav>
-        <h1>Perbaiki rumah,<br />selangkah demi selangkah</h1>
-        <p className="lp-sub">Tapak membantu pemilik rumah memperbaiki rumah tak layak huni secara bertahap, dan menghubungkannya dengan lembaga pendana dari penilaian sampai selesai.</p>
-        <div className="lp-cta">
-          <Link href="/masuk" className="lp-btn big">Mulai sekarang</Link>
-          <a href="#manfaat" className="lp-ghost big">Lihat caranya</a>
+        <div className="lp-copy">
+          <span className="lp-badge" style={{ animationDelay: "0s" }}><i><svg viewBox="0 0 24 24" fill="none" stroke="#1b48e8" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg></i>PERBAIKAN RUMAH BERTAHAP</span>
+          <h1 style={{ animationDelay: ".07s" }}>Perbaikan rumah yang<br />mengikuti kemampuan</h1>
+          <p style={{ animationDelay: ".14s" }}>Setiap rumah punya kondisi, biaya, dan pihak yang terlibat berbeda-beda.</p>
+          <div className="lp-btns" style={{ animationDelay: ".21s" }}>
+            <a href="#manfaat" className="lp-dark" onClick={(e) => e.preventDefault()}>Lihat Manfaat</a>
+            <a href="#" className="lp-tour" onClick={(e) => e.preventDefault()}>▷ Lihat cara kerjanya</a>
+          </div>
         </div>
-        <div className="lp-dash-wrap" ref={dash}><Dashboard /></div>
-        <Grass cursor={cursor} className="hero" />
+        <div className="lp-dash-in"><div className="lp-tilt" ref={tilt}><Dashboard /></div></div>
+        <div className="lp-grass-pos" ref={grass}><Grass cursor={cursor} /></div>
         <div className="lp-marquee" aria-label="Untuk siapa Tapak">
           <div>
             {[0, 1].map((k) => (
-              <ul key={k} aria-hidden={k === 1}>{AUDIENCE.map((a) => <li key={a}>{a}</li>)}</ul>
+              <ul key={k} aria-hidden={k === 1}>
+                {LOGOS.map(([n, g]) => (
+                  <li key={n}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">{g}</svg>{n}</li>
+                ))}
+              </ul>
             ))}
           </div>
         </div>
       </section>
-      <Cards cursor={cursor} />
-      <footer className="lp-foot">
-        <Brand size={26} />
-        <span>Tapak tidak menyimpan uang dan tidak menilai kelayakan kredit. Berkas adalah dokumentasi, bukan keputusan pendanaan.</span>
-        <span>© 2026 Tapak · trytapak.com</span>
-      </footer>
+      <Cards />
     </div>
   );
 }
