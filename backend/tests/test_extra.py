@@ -124,6 +124,16 @@ def test_helper_flow_requests_inspection_funding():
         assert r2["cocok"] is False and r2["selisih"] == 5000
         assert c.post(f"{P}/stages/{sid}/receipt", headers=owner_h, data={"toko": 9, "total_nota": 1}, files=img()).status_code == 422
 
+        import os
+        from app import ai_client
+        os.environ.pop("TAPAK_AI_URL", None)
+        assert c.post(f"{P}/stages/{sid}/receipt/scan", headers=owner_h, files=img()).status_code == 503
+        os.environ["TAPAK_AI_URL"] = "http://ai.test"
+        ai_client.baca_dokumen = lambda data, jenis: {"terbaca": True, "data": {"toko": "TB Maju", "tanggal": "2026-12-01", "total": 123000}, "peringatan": [], "perlu_tinjau": False}
+        scan = c.post(f"{P}/stages/{sid}/receipt/scan", headers=owner_h, files=img()).json()
+        assert scan["total_nota"] == 123000 and scan["toko_nama"] == "TB Maju" and not scan["perlu_tinjau"]
+        os.environ.pop("TAPAK_AI_URL", None)
+
         log = c.get(f"{P}/funder/access-log", headers=funder).json()
         assert any("mengajukan" in l["aksi"] for l in log) and all("objek" in l for l in log)
         assert c.delete(f"{P}/homes/{hid}/helper", headers=owner_h).status_code == 200

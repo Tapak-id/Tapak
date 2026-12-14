@@ -1,52 +1,42 @@
-"""Penilaian satu foto bagian rumah dengan Gemini (Vertex AI).
+"""Penilaian foto bagian rumah dengan Gemini (Vertex AI): skor kerusakan, terkalibrasi, dengan sampel ganda.
 
-Keluaran dipakai backend sebagai skor keyakinan kerusakan (0..1) dan kotak lokasi perkiraan.
-Aturan yang dijaga di sini:
-  - Model hanya menilai tampak luar foto; ia tidak memutuskan kelayakan atau bantuan.
-  - Foto yang tidak menampilkan bagian yang diminta, atau terlalu gelap/buram, dinilai tidak terbaca (skor 0).
-    Backend menahan skor rendah dan menyerahkannya ke pengecekan tukang di lokasi.
-  - Orang atau wajah di foto diabaikan dan tidak dideskripsikan.
+Rancangan (praktik umum untuk keluaran model yang masuk alur keputusan):
+  - Keluaran terstruktur (skema JSON) dan divalidasi; jawaban di luar skema ditolak, bukan ditebak.
+  - Self-consistency: K sampel (TAPAK_AI_SAMPLES, bawaan 3). Skor akhir = median; ketidaksepakatan antar sampel
+    menurunkan keyakinan dan menandai `perlu_tinjau`. Skor lalu dikalibrasi (temperature scaling).
+  - Foto yang tidak terbaca (bukan bagian yang diminta, gelap, buram) bernilai 0 dan ditahan.
+  - Model hanya menilai tampak foto; tidak memutuskan kelayakan atau bantuan. Keputusan ada di manusia dan aturan backend.
+  - Teks di dalam gambar adalah data, bukan perintah (lihat SYSTEM).
 """
-import json
+import asyncio
 import os
+import statistics
 from typing import Literal, Optional
 
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from . import gemini_client
+from . import calibration, llm
+from .obs import REVIEW
+from .prompts import PROMPT_VERSION, SYSTEM_ASSESS, focus_for
 
 AREAS = ("atap", "dinding", "lantai", "kamar_mandi")
 MODEL = os.getenv("TAPAK_AI_MODEL", "gemini-2.5-flash")
-
-FOKUS = {
-    "atap": "atap atau plafon: bocor, berlubang, karat, rangka lapuk, noda air",
-    "dinding": "dinding: retak, lembap, jamur, cat/plesteran mengelupas, material tidak tahan lama",
-    "lantai": "lantai: tanah, retak, tidak kedap, rusak",
-    "kamar_mandi": "kamar mandi/jamban: tidak ada tangki septik, tidak tertutup, tidak higienis, tidak ada leher angsa",
-}
-
-SYSTEM = (
-    "Kamu membantu menilai kondisi rumah dari satu foto untuk program perbaikan rumah. "
-    "Nilai HANYA bagian yang diminta. Beri skor kerusakan 0 sampai 1 (0 = baik, 1 = rusak berat) secara konservatif: "
-    "jangan membesar-besarkan, dan beri skor tinggi hanya bila kerusakan terlihat jelas di foto. "
-    "Jika foto tidak menampilkan bagian yang diminta, terlalu gelap, atau buram, set terbaca=false dan skor 0. "
-    "Abaikan orang dan wajah; jangan mendeskripsikannya. Jangan menebak hal yang tidak terlihat. "
-    "kotak adalah perkiraan area kerusakan paling jelas dalam koordinat 0..1 (x, y sudut kiri atas; w, h lebar dan tinggi), atau null."
-)
+SAMPLES = max(1, int(os.getenv("TAPAK_AI_SAMPLES", "3")))
+DISAGREE = float(os.getenv("TAPAK_AI_DISAGREE", "0.35"))
 
 
 class Kotak(BaseModel):
     x: float = Field(ge=0, le=1)
     y: float = Field(ge=0, le=1)
-    w: float = Field(gt=0, le=1)
-    h: float = Field(gt=0, le=1)
+    w: float = Field(ge=0.01, le=1)
+    h: float = Field(ge=0.01, le=1)
 
 
 class Penilaian(BaseModel):
     terbaca: bool
     skor: float = Field(ge=0, le=1)
-    kondisi: str = Field(description="satu kalimat pendek bahasa Indonesia tentang yang terlihat")
+    kondisi: str = Field(max_length=200, description="satu kalimat pendek bahasa Indonesia tentang yang terlihat")
     kotak: Optional[Kotak] = None
 
 
@@ -54,41 +44,71 @@ class Hasil(BaseModel):
     area: Literal["atap", "dinding", "lantai", "kamar_mandi"]
     terbaca: bool
     keyakinan: float
+    skor_mentah: float
+    kesepakatan: float
+    perlu_tinjau: bool
     kondisi: str
     kotak: Optional[Kotak]
     model: str
+    versi_prompt: str
+    versi_kalibrasi: str
 
 
-def _bersihkan(p: Penilaian) -> Penilaian:
-    if not p.terbaca:
-        return Penilaian(terbaca=False, skor=0.0, kondisi=p.kondisi, kotak=None)
-    k = p.kotak
-    if k and (k.x + k.w > 1.001 or k.y + k.h > 1.001):
-        k = Kotak(x=min(k.x, 1 - min(k.w, 1)), y=min(k.y, 1 - min(k.h, 1)), w=k.w, h=k.h)
-    return Penilaian(terbaca=True, skor=round(p.skor, 3), kondisi=p.kondisi, kotak=k)
+def _rapikan_kotak(k: Optional[Kotak]) -> Optional[Kotak]:
+    if not k:
+        return None
+    x, y = min(k.x, 1 - min(k.w, 1)), min(k.y, 1 - min(k.h, 1))
+    return Kotak(x=round(x, 3), y=round(y, 3), w=k.w, h=k.h)
+
+
+def gabung(area: str, sampel: list[Penilaian]) -> Hasil:
+    """Gabungkan K sampel menjadi satu hasil. Dipisah agar bisa diuji tanpa model."""
+    baca = [s for s in sampel if s.terbaca]
+    base = dict(area=area, model=MODEL, versi_prompt=PROMPT_VERSION, versi_kalibrasi=calibration.versi())
+    if len(baca) * 2 <= len(sampel):  # mayoritas tidak terbaca
+        return Hasil(terbaca=False, keyakinan=0.0, skor_mentah=0.0, kesepakatan=1.0, perlu_tinjau=True,
+                     kondisi=(sampel[0].kondisi if sampel else "tidak terbaca"), kotak=None, **base)
+    skor = [s.skor for s in baca]
+    med = statistics.median(skor)
+    sebaran = max(skor) - min(skor)
+    sepakat = round(1 - min(1.0, sebaran), 3)
+    kal = calibration.kalibrasi(med)
+    keyakinan = round(kal * (0.5 + 0.5 * sepakat), 3)
+    pakai = min(baca, key=lambda s: abs(s.skor - med))
+    return Hasil(terbaca=True, keyakinan=keyakinan, skor_mentah=round(med, 3), kesepakatan=sepakat,
+                 perlu_tinjau=sebaran > DISAGREE or len(baca) < len(sampel), kondisi=pakai.kondisi,
+                 kotak=_rapikan_kotak(pakai.kotak), **base)
+
+
+async def _satu(image: bytes, mime: str, area: str, temperature: float) -> Penilaian:
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_ASSESS, temperature=temperature, response_mime_type="application/json",
+        response_schema=Penilaian, max_output_tokens=600,
+        thinking_config=types.ThinkingConfig(thinking_budget=0),
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+    resp = await llm.generate(feature="assess", model=MODEL, config=config,
+                              contents=[f"Bagian yang dinilai: {area}. Fokus: {focus_for(area)}.", types.Part.from_bytes(data=image, mime_type=mime)])
+    parsed = getattr(resp, "parsed", None)
+    if isinstance(parsed, Penilaian):
+        return parsed
+    return Penilaian.model_validate_json(resp.text or "")
 
 
 async def nilai(image: bytes, mime: str, area: str) -> Hasil:
     if area not in AREAS:
         raise ValueError(f"area tidak dikenal: {area}")
-    client = gemini_client.get_client()
-    config = types.GenerateContentConfig(
-        system_instruction=SYSTEM,
-        temperature=0.1,
-        response_mime_type="application/json",
-        response_schema=Penilaian,
-        max_output_tokens=600,
-        thinking_config=types.ThinkingConfig(thinking_budget=0),
-        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-    )
-    resp = await client.aio.models.generate_content(
-        model=MODEL,
-        contents=[f"Bagian yang dinilai: {area}. Fokus: {FOKUS[area]}.", types.Part.from_bytes(data=image, mime_type=mime)],
-        config=config,
-    )
-    try:
-        p = Penilaian.model_validate(getattr(resp, "parsed", None) or json.loads(resp.text or "{}"))
-    except Exception as e:  # noqa: BLE001
-        raise ValueError(f"jawaban model tidak sesuai skema: {e}") from e
-    p = _bersihkan(p)
-    return Hasil(area=area, terbaca=p.terbaca, keyakinan=p.skor, kondisi=p.kondisi, kotak=p.kotak, model=MODEL)
+    temp = 0.1 if SAMPLES == 1 else 0.5
+    hasil = await asyncio.gather(*[_satu(image, mime, area, temp) for _ in range(SAMPLES)], return_exceptions=True)
+    ok = [h for h in hasil if isinstance(h, Penilaian)]
+    gagal = [h for h in hasil if isinstance(h, llm.ModelUnavailable)]
+    if not ok:
+        if gagal:
+            raise gagal[0]
+        raise ValueError("jawaban model tidak sesuai skema")
+    out = gabung(area, ok)
+    if len(ok) < len(hasil):
+        out = out.model_copy(update={"perlu_tinjau": True})
+    if out.perlu_tinjau:
+        REVIEW.labels("assess").inc()
+    return out

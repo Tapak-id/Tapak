@@ -1,3 +1,4 @@
+import asyncio
 import csv
 import io
 import os
@@ -14,7 +15,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import dana
+from . import ai_client, dana
 from .confidence import split_findings
 from .config import konfig, tabel_harga
 from .db import Base, SessionLocal, engine, get_db
@@ -391,6 +392,10 @@ async def save_upload(file: UploadFile, check_brightness: bool = True):
     brightness = read_image(data)
     if check_brightness and brightness < konfig()["ambang"]["terang"]:
         raise HTTPException(422, "Foto terlalu gelap. Nyalakan lampu atau senter, lalu foto ulang.")
+    if check_brightness:
+        q = await asyncio.to_thread(ai_client.kualitas, data)  # ketajaman dan resolusi; bila layanan AI mati, dilewati
+        if q and not q["lolos"] and "buram" in q["alasan"]:
+            raise HTTPException(422, q["pesan"] or "Foto buram. Tahan HP dengan stabil, lalu foto ulang.")
     ext = Path(file.filename or "").suffix.lower()
     path = UPLOAD_DIR / f"{uuid.uuid4().hex}{ext if ext in ('.jpg', '.jpeg', '.png', '.webp') else '.jpg'}"
     path.write_bytes(data)

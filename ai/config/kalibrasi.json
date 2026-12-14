@@ -1,0 +1,6 @@
+{
+  "versi": "belum-dikalibrasi",
+  "catatan": "T=1 artinya skor model dipakai apa adanya. Ganti dengan hasil `python -m eval.fit_temperature` setelah ada foto berlabel dari ahli sipil (lihat eval/README.md). Jangan klaim kalibrasi sebelum itu.",
+  "suhu": 1.0,
+  "dasar": null
+}

@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import hmac
 import os
@@ -12,7 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import dana, pricing
+from . import ai_client, dana, pricing
 from .config import template_rab
 from .db import get_db
 from .main import (
@@ -653,6 +654,30 @@ def shopping(stage_id: int, user: User = Depends(current_user), db: Session = De
     stage = stage_for(db, stage_id)
     home_access(db, stage.plan.home_id, user)
     return {"tahap": stage_out(stage), "toko": shop_offers(stage), "dasar": "volume atas × harga tiap toko"}
+
+
+@router.post("/stages/{stage_id}/receipt/scan")
+async def scan_receipt(
+    stage_id: int,
+    file: UploadFile = File(...),
+    user: User = Depends(require_role(*OWNER_ROLES)),
+    db: Session = Depends(get_db),
+):
+    """Baca nota dengan AI untuk mengisi formulir. Hasil hanya usulan: pemilik memeriksa dan mengirimkan nota lewat /receipt."""
+    stage = stage_for(db, stage_id)
+    own_home(db, stage.plan.home_id, user)
+    if not ai_client.aktif():
+        raise HTTPException(503, "Pembacaan nota otomatis belum aktif. Isi total nota secara manual.")
+    data = await file.read()
+    if not data or len(data) > 8 * 1024 * 1024:
+        raise HTTPException(413, "Ukuran gambar maksimal 8 MB")
+    try:
+        out = await asyncio.to_thread(ai_client.baca_dokumen, data, "nota")
+    except Exception:
+        raise HTTPException(503, "Pembacaan nota gagal. Isi total nota secara manual.") from None
+    d = out["data"]
+    return {"terbaca": out["terbaca"], "toko_nama": d.get("toko"), "tanggal": d.get("tanggal"), "total_nota": d.get("total"),
+            "peringatan": out["peringatan"], "perlu_tinjau": out["perlu_tinjau"]}
 
 
 @router.post("/stages/{stage_id}/receipt", status_code=201)

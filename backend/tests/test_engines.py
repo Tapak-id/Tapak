@@ -108,3 +108,17 @@ def test_engine_ai_memakai_layanan_dan_fallback(monkeypatch, tmp_path):
     assert engines.ai_box(str(foto), "atap") is None
     monkeypatch.setenv("TAPAK_AI_URL", "http://127.0.0.1:9")
     assert engines.get_scorer("ai")[0] == "simulasi-fallback"
+
+
+def test_ai_client_tidak_aktif_tanpa_url(monkeypatch):
+    from app import ai_client
+
+    monkeypatch.delenv("TAPAK_AI_URL", raising=False)
+    assert not ai_client.aktif() and ai_client.kualitas(b"x") is None
+
+
+def test_ai_client_kualitas_gagal_terbuka(monkeypatch):
+    from app import ai_client
+
+    monkeypatch.setenv("TAPAK_AI_URL", "http://127.0.0.1:9")
+    assert ai_client.kualitas(b"x") is None
