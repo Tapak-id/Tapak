@@ -4,7 +4,6 @@ import "@fontsource-variable/geist/index.css";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import Cards from "./Cards";
 import Grass from "./Grass";
 import "./landing.css";
 
@@ -78,7 +77,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-      <Cards />
     </div>
   );
 }
