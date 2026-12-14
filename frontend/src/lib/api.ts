@@ -89,6 +89,14 @@ export function toPayload(p: { penghuni: number; panjang: number; lebar: number;
   return { penghuni: p.penghuni, panjang_m: p.panjang, lebar_m: p.lebar, status_tanah: p.statusTanah, air_minum: air, air_mandi: air, jamban: p.jamban, material: [p.bahanAtap.toLowerCase()], tanda_rusak: tanda };
 }
 
+export type AiBanding = { tersedia?: boolean; putusan?: string; alasan?: string; catatan?: string; [k: string]: unknown };
+export type AntreanTahap = {
+  stage: Tahap; home_id: number; code: string; ai: AiBanding;
+  photos: { id: number; kind: string; distance_m: number | null; location_ok: boolean; time_ok: boolean }[];
+};
+export type NotaBaca = { terbaca: boolean; toko_nama: string | null; tanggal: string | null; total_nota: number | null; peringatan: string[]; perlu_tinjau: boolean };
+export type Dokumen = { id: number; jenis: string; hasil: { tersedia?: boolean; terbaca?: boolean; peringatan?: string[] }; perlu_tinjau: boolean };
+
 export const KIND = ["depan", "atap", "dinding", "lantai", "dapur", "kamar_mandi"] as const;
 
 export const api = {
@@ -124,4 +132,23 @@ export const api = {
   funderApplications: () => req<Application[]>("/funder/applications"),
   notifications: (unread = false) => req<{ id: number; waktu: string; kanal: string; isi: string; dibaca: boolean }[]>(`/notifications${unread ? "?unread=true" : ""}`),
   versions: (id: number) => req<{ v: number; tanggal: string; pemicu: string; status: string }[]>(`/homes/${id}/versions`),
+
+  stageAi: (stageId: number) => req<AiBanding>(`/stages/${stageId}/ai-check`),
+  funderStages: () => req<AntreanTahap[]>("/funder/stages"),
+  reviewStage: (stageId: number, b: { approve: boolean; note?: string; actual_cost?: number }) => post(`/stages/${stageId}/review`, b),
+  stagePhoto: (stageId: number, f: { kind: "sebelum" | "sesudah"; file: Blob; lat?: number; lng?: number; accuracyM?: number }) => {
+    const fd = new FormData();
+    fd.set("kind", f.kind); fd.set("file", f.file, "foto.jpg"); fd.set("taken_at", new Date().toISOString());
+    if (f.lat !== undefined && f.lng !== undefined) { fd.set("lat", String(f.lat)); fd.set("lng", String(f.lng)); }
+    if (f.accuracyM !== undefined) fd.set("accuracy_m", String(f.accuracyM));
+    return req<{ id: number; valid: boolean; location_ok: boolean; time_ok: boolean; distance_m: number | null }>(`/stages/${stageId}/photos`, { method: "POST", body: fd });
+  },
+  submitStage: (stageId: number) => post(`/stages/${stageId}/submit`),
+  scanNota: (stageId: number, file: Blob) => { const fd = new FormData(); fd.set("file", file, "nota.jpg"); return req<NotaBaca>(`/stages/${stageId}/receipt/scan`, { method: "POST", body: fd }); },
+  addNota: (stageId: number, toko: number, total: number, file: Blob) => {
+    const fd = new FormData(); fd.set("toko", String(toko)); fd.set("total_nota", String(total)); fd.set("file", file, "nota.jpg");
+    return req<{ cocok: boolean; selisih: number }>(`/stages/${stageId}/receipt`, { method: "POST", body: fd });
+  },
+  uploadDokumen: (id: number, jenis: string, file: Blob) => { const fd = new FormData(); fd.set("jenis", jenis); fd.set("file", file, "dokumen.jpg"); return req<Dokumen>(`/homes/${id}/documents`, { method: "POST", body: fd }); },
+  dokumen: (id: number) => req<Dokumen[]>(`/homes/${id}/documents`),
 };
