@@ -88,3 +88,23 @@ def test_benchmark_script(tmp_path):
     rep = json.loads(out.stdout)
     assert rep["overall"]["n"] == 12 and set(rep["per_area"]) == {"atap", "lantai"}
     assert "klaim_rusak" in rep
+
+
+def test_engine_ai_memakai_layanan_dan_fallback(monkeypatch, tmp_path):
+    from app import engines
+
+    foto = tmp_path / "a.jpg"
+    foto.write_bytes(b"x" * 100)
+    engines._ai_cache.clear()
+    monkeypatch.setattr(engines, "_ai_call", lambda p, a: {"keyakinan": 0.82, "kotak": {"x": 0.1, "y": 0.1, "w": 0.4, "h": 0.3}})
+    assert engines.ai_scorer(str(foto), "atap") == 0.82
+    assert engines.ai_box(str(foto), "atap")["w"] == 0.4
+
+    def mati(p, a):
+        raise RuntimeError("layanan mati")
+
+    monkeypatch.setattr(engines, "_ai_call", mati)
+    assert engines.ai_scorer(str(foto), "atap") == engines.simulated_scorer(str(foto), "atap")
+    assert engines.ai_box(str(foto), "atap") is None
+    monkeypatch.setenv("TAPAK_AI_URL", "http://127.0.0.1:9")
+    assert engines.get_scorer("ai")[0] == "simulasi-fallback"

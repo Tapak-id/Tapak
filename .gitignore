@@ -2,3 +2,7 @@
 .env.*
 !.env.example
 .DS_Store
+ai/credentials/*
+!ai/credentials/.gitkeep
+__pycache__/
+.pytest_cache/

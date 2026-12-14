@@ -1,4 +1,4 @@
-# Stack production Tapak: frontend (Next.js), backend (FastAPI) + worker (Celery), PostgreSQL/PostGIS, Redis,
+# Stack production Tapak: frontend (Next.js), backend (FastAPI) + worker (Celery), AI (Gemini di Vertex AI), PostgreSQL/PostGIS, Redis,
 # dan Caddy (HTTPS otomatis). Hanya Caddy yang membuka port ke luar (80/443).
 # Salin .env.example menjadi .env lalu isi, kemudian: docker compose up -d --build
 name: tapak
@@ -11,6 +11,8 @@ x-api-env: &api-env
   TAPAK_ENV: ${TAPAK_ENV:-production}
   TAPAK_WORKER: celery
   TAPAK_ENGINE: ${TAPAK_ENGINE:-simulasi}
+  TAPAK_AI_URL: http://ai:8000
+  TAPAK_AI_TOKEN: ${TAPAK_AI_TOKEN:-}
   CORS_ORIGINS: https://${DOMAIN:-trytapak.com}
 
 services:
@@ -42,6 +44,7 @@ services:
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_started }
+      ai: { condition: service_started }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
       interval: 30s
@@ -58,6 +61,22 @@ services:
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_started }
+    networks: [tapak]
+
+  ai:
+    build: ./ai
+    restart: unless-stopped
+    environment:
+      GOOGLE_GENAI_USE_VERTEXAI: "true"
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      GOOGLE_CLOUD_LOCATION: ${GOOGLE_CLOUD_LOCATION:-us-central1}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/vertex-sa.json
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TAPAK_AI_MODEL: ${TAPAK_AI_MODEL:-gemini-2.5-flash}
+      TAPAK_AI_TOKEN: ${TAPAK_AI_TOKEN:-}
+      TAPAK_ENV: ${TAPAK_ENV:-production}
+    # service account JSON ditaruh di ai/credentials/vertex-sa.json (tidak ikut git)
+    volumes: [./ai/credentials:/app/credentials:ro]
     networks: [tapak]
 
   frontend:

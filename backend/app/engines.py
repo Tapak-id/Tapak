@@ -58,8 +58,56 @@ def clip_scorer(path: str, area: str) -> float:
     return float(probs[: len(damaged)].sum())
 
 
+_ai_cache: dict = {}
+
+
+def _ai_call(path: str, area: str) -> dict:
+    """Panggil layanan AI (Gemini di Vertex AI). Hasil disimpan agar skor dan kotak satu foto hanya memanggil model sekali."""
+    key = (path, area)
+    if key in _ai_cache:
+        return _ai_cache[key]
+    import httpx
+
+    headers = {"X-Internal-Token": os.environ["TAPAK_AI_TOKEN"]} if os.getenv("TAPAK_AI_TOKEN") else {}
+    with open(path, "rb") as f:
+        r = httpx.post(
+            os.getenv("TAPAK_AI_URL", "http://ai:8000") + "/v1/photo-assessment",
+            data={"area": area},
+            files={"file": ("foto.jpg", f, "image/jpeg")},
+            headers=headers,
+            timeout=float(os.getenv("TAPAK_AI_TIMEOUT", "60")),
+        )
+    r.raise_for_status()
+    if len(_ai_cache) > 256:
+        _ai_cache.clear()
+    _ai_cache[key] = r.json()
+    return _ai_cache[key]
+
+
+def ai_scorer(path: str, area: str) -> float:
+    try:
+        return float(_ai_call(path, area)["keyakinan"])
+    except Exception:
+        return simulated_scorer(path, area)
+
+
+def ai_box(path: str, area: str) -> dict | None:
+    try:
+        return _ai_call(path, area).get("kotak")
+    except Exception:
+        return None
+
+
 def get_scorer(name: str | None = None):
     name = name or os.getenv("TAPAK_ENGINE", "simulasi")
+    if name == "ai":
+        try:
+            import httpx
+
+            httpx.get(os.getenv("TAPAK_AI_URL", "http://ai:8000") + "/health", timeout=3).raise_for_status()
+            return "ai", ai_scorer
+        except Exception:
+            return "simulasi-fallback", simulated_scorer
     if name == "clip":
         try:
             _load_clip()
@@ -98,6 +146,8 @@ def clip_box(path: str, area: str) -> dict | None:
 
 
 def get_locator(engine_name: str):
+    if engine_name == "ai":
+        return ai_box
     return clip_box if engine_name == "clip" else simulated_box
 
 
