@@ -1,7 +1,7 @@
 // Mesin tur: kamera, kursor, dan helper. Murni DOM + Web Animations API, tanpa dependensi.
 // Semua koordinat dalam "piksel demo" (frame 1000 x H); faktor skala frame ke layar = k.
-export const LANDSCAPE = { w: 1000, h: 565 };
-export const PORTRAIT = { w: 400, h: 640 };
+export const LANDSCAPE = { w: 620, h: 900 };
+export const PORTRAIT = { w: 400, h: 900 };
 export type Dims = { w: number; h: number };
 export const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
@@ -115,6 +115,6 @@ export function createEngine(o: {
 
   const pad = (b: Box, p: number): Box => ({ x: b.x - p, y: b.y - p, w: b.w + 2 * p, h: b.h + 2 * p });
 
-  return { place, camera, cursor: cur, camState, portrait: () => dims.current.w < 600, pointAt, click, waitFor, reveal, pad, sleep };
+  return { place, camera, cursor: cur, camState, portrait: () => dims.current.w < 500, pointAt, click, waitFor, reveal, pad, sleep };
 }
 export type Engine = ReturnType<typeof createEngine>;

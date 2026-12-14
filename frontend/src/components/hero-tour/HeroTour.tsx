@@ -36,7 +36,7 @@ export default function HeroTour() {
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
   // Layar sempit: frame berbentuk HP (potret) berukuran asli, bukan layout lebar yang diciutkan.
-  const [portrait, setPortrait] = useState(() => matchMedia("(max-width: 560px)").matches);
+  const [portrait, setPortrait] = useState(() => matchMedia("(max-width: 960px)").matches);
   const dims = useRef<Dims>(portrait ? PORTRAIT : LANDSCAPE);
   dims.current = portrait ? PORTRAIT : LANDSCAPE;
 
@@ -69,7 +69,7 @@ export default function HeroTour() {
   }, [go]);
 
   useEffect(() => {
-    const mq = matchMedia("(max-width: 560px)");
+    const mq = matchMedia("(max-width: 960px)");
     const on = () => { setPortrait(mq.matches); engine.current?.camera.set(); };
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
@@ -145,15 +145,20 @@ export default function HeroTour() {
   }, [mode]);
 
   const View = VIEWS[view];
+  const caption = (
+    <>
+      <h2>{STEPS[step][0]}</h2>
+      <p>{STEPS[step][1]}</p>
+      <div className="ht-dots" aria-hidden="true">{STEPS.map((_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
+    </>
+  );
   return (
-    <div ref={frame} className={`ht-frame${portrait ? " ht-portrait" : ""}`} style={{ aspectRatio: `${dims.current.w} / ${dims.current.h}` }} role="region" aria-label="Demo interaktif Tapak: tur singkat dari saran AI sampai keputusan pendanaan. Anda bisa menggunakan aplikasinya langsung.">
+    <div className="ht-root">
+    {!portrait && <div className="ht-cap" aria-live="polite">{caption}</div>}
+    <div ref={frame} className={`ht-frame${portrait ? " ht-portrait" : ""}`} role="region" aria-label="Demo interaktif Tapak: tur singkat dari saran AI sampai keputusan pendanaan. Anda bisa menggunakan aplikasinya langsung.">
       <div ref={inner} className="ht-inner" style={{ width: dims.current.w, height: dims.current.h }}>
         <div ref={stage} className="ht-stage" style={{ width: dims.current.w, height: dims.current.h }}>
-          <div className="ht-side" aria-live="polite">
-            <h2>{STEPS[step][0]}</h2>
-            <p>{STEPS[step][1]}</p>
-            <div className="ht-dots" aria-hidden="true">{STEPS.map((_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
-          </div>
+          {portrait && <div className="ht-side" aria-live="polite">{caption}</div>}
           <div className="ht-phone">
             <i className="ht-btn ht-b1" /><i className="ht-btn ht-b2" /><i className="ht-btn ht-b3" /><i className="ht-btn ht-b4" />
             <div className="ht-bezel">
@@ -166,6 +171,7 @@ export default function HeroTour() {
                   </AppRouterContext.Provider>
                 </div>
                 <div className="ht-glare" aria-hidden="true" />
+                <div className="ht-home" aria-hidden="true" />
                 {toast && <div className="ht-toast" role="status">{toast}</div>}
               </div>
             </div>
@@ -180,6 +186,7 @@ export default function HeroTour() {
             : <button type="button" onClick={() => { ac.current?.abort(); engine.current?.cursor.show(false); engine.current?.camera.zoomTo(null, 1, 300, new AbortController().signal).catch(() => {}); setMode("manual"); setView("keputusan"); setStep(5); }}>Lompat ke akhir</button>}
         </div>
       )}
+    </div>
     </div>
   );
 }
