@@ -1,0 +1,244 @@
+{
+  "versi": "harga-2026-12-referensi",
+  "wilayah": "Jabodetabek (rujukan pasar, belum survei toko)",
+  "sumber": [
+    "harga.web.id (BJLS 0,30 mm)",
+    "Medcom (semen, upah tukang)",
+    "detikProperti (batako, pasir)",
+    "Survei 3 toko sungguhan masih perlu dilakukan saat pilot"
+  ],
+  "hspk": "Pergub DKI 17/2025 (diisi saat pilot)",
+  "items": [
+    {
+      "kode": "M01",
+      "uraian": "Seng gelombang BJLS 0,30 mm 180x80 cm",
+      "satuan": "lembar",
+      "toko": [
+        140000,
+        165000,
+        190000
+      ],
+      "rujukan": "harga.web.id: BJLS 0,30 mm, e-commerce Rp140-160rb, toko fisik Rp170-190rb per lembar"
+    },
+    {
+      "kode": "M02",
+      "uraian": "Nok seng",
+      "satuan": "lembar",
+      "toko": [
+        40000,
+        45000,
+        50000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M03",
+      "uraian": "Kayu usuk 5/7 panjang 4 m",
+      "satuan": "batang",
+      "toko": [
+        50000,
+        58000,
+        65000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M04",
+      "uraian": "Kayu reng 2/3 panjang 4 m",
+      "satuan": "batang",
+      "toko": [
+        15000,
+        18000,
+        20000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M05",
+      "uraian": "Talang seng",
+      "satuan": "m",
+      "toko": [
+        40000,
+        48000,
+        55000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M06",
+      "uraian": "Paket paku, karet seng, lem",
+      "satuan": "paket",
+      "toko": [
+        200000,
+        230000,
+        260000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M07",
+      "uraian": "Kloset jongkok leher angsa",
+      "satuan": "buah",
+      "toko": [
+        150000,
+        175000,
+        200000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M08",
+      "uraian": "Buis beton diameter 80 cm",
+      "satuan": "ring",
+      "toko": [
+        200000,
+        225000,
+        250000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M09",
+      "uraian": "Tutup buis beton",
+      "satuan": "buah",
+      "toko": [
+        100000,
+        110000,
+        125000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M10",
+      "uraian": "Paket pipa PVC 4\" dan 3\" + sambungan",
+      "satuan": "paket",
+      "toko": [
+        300000,
+        350000,
+        400000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M11",
+      "uraian": "Semen 40 kg",
+      "satuan": "sak",
+      "toko": [
+        55000,
+        60000,
+        70000
+      ],
+      "rujukan": "Medcom Mar 2026: Gresik 40 kg Rp57rb; romisaputra Ags 2026: PCC 40 kg Rp46-58rb; e-commerce Jabodetabek sampai ~Rp70rb. Mudah berubah, mis. lonjakan di Sumatera Utara"
+    },
+    {
+      "kode": "M12",
+      "uraian": "Paket pasir dan batu split (jamban)",
+      "satuan": "paket",
+      "toko": [
+        250000,
+        280000,
+        305000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M13",
+      "uraian": "Batako",
+      "satuan": "buah",
+      "toko": [
+        3000,
+        3500,
+        4000
+      ],
+      "rujukan": "detikProperti Nov 2024: batako Rp2.350-4.000 per buah"
+    },
+    {
+      "kode": "M14",
+      "uraian": "Paket atap bilik (seng + rangka)",
+      "satuan": "paket",
+      "toko": [
+        170000,
+        195000,
+        220000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M15",
+      "uraian": "Pasir pasang",
+      "satuan": "m3",
+      "toko": [
+        300000,
+        375000,
+        450000
+      ],
+      "rujukan": "detikProperti Mar 2026: pasir bangka Jakarta Rp2,1-3,0 jt per truk 6,5-7 m3"
+    },
+    {
+      "kode": "M16",
+      "uraian": "Papan kayu 2/20 panjang 4 m",
+      "satuan": "lembar",
+      "toko": [
+        35000,
+        40000,
+        45000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M17",
+      "uraian": "Kayu rangka 5/7 panjang 4 m",
+      "satuan": "batang",
+      "toko": [
+        50000,
+        58000,
+        65000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "M18",
+      "uraian": "Paket paku dan cat kayu",
+      "satuan": "paket",
+      "toko": [
+        100000,
+        150000,
+        200000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "U01",
+      "uraian": "Upah tukang",
+      "satuan": "hari",
+      "toko": [
+        160000,
+        175000,
+        190000
+      ],
+      "rujukan": "Medcom: tukang umum Rp130-180rb, spesialis Rp160-250rb per hari. Nilai tetap"
+    },
+    {
+      "kode": "U02",
+      "uraian": "Upah pekerja",
+      "satuan": "hari",
+      "toko": [
+        130000,
+        140000,
+        150000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    },
+    {
+      "kode": "L01",
+      "uraian": "Angkut material dan buang puing (tahap 1)",
+      "satuan": "paket",
+      "toko": [
+        270000,
+        330000,
+        390000
+      ],
+      "rujukan": "belum diverifikasi, perlu survei toko"
+    }
+  ]
+}

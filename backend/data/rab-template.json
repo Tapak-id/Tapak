@@ -1,0 +1,176 @@
+[
+ {
+  "tahap": 1,
+  "nama": "Atap",
+  "baris": [
+   {
+    "kode": "M01",
+    "volBawah": 36,
+    "volAtas": 39,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M02",
+    "volBawah": 5,
+    "volAtas": 5,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M03",
+    "volBawah": 6,
+    "volAtas": 8,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M04",
+    "volBawah": 12,
+    "volAtas": 12,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M05",
+    "volBawah": 6,
+    "volAtas": 6,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M06",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "U01",
+    "volBawah": 5,
+    "volAtas": 6,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "U02",
+    "volBawah": 5,
+    "volAtas": 5,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "L01",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   }
+  ]
+ },
+ {
+  "tahap": 2,
+  "nama": "Jamban",
+  "baris": [
+   {
+    "kode": "M07",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M08",
+    "volBawah": 3,
+    "volAtas": 3,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M09",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M10",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M11",
+    "volBawah": 5,
+    "volAtas": 7,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M12",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M13",
+    "volBawah": 100,
+    "volAtas": 100,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "M14",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "U01",
+    "volBawah": 4,
+    "volAtas": 4,
+    "sumberDana": "Lembaga Z"
+   },
+   {
+    "kode": "U02",
+    "volBawah": 3,
+    "volAtas": 4,
+    "sumberDana": "Lembaga Z"
+   }
+  ]
+ },
+ {
+  "tahap": 3,
+  "nama": "Lantai dan dinding belakang",
+  "baris": [
+   {
+    "kode": "M11",
+    "volBawah": 8,
+    "volAtas": 10,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "M15",
+    "volBawah": 0.6,
+    "volAtas": 0.8,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "M16",
+    "volBawah": 14,
+    "volAtas": 16,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "M17",
+    "volBawah": 4,
+    "volAtas": 4,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "M18",
+    "volBawah": 1,
+    "volAtas": 1,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "U01",
+    "volBawah": 2,
+    "volAtas": 2,
+    "sumberDana": "Tabungan pemilik"
+   },
+   {
+    "kode": "U02",
+    "volBawah": 2,
+    "volAtas": 2,
+    "sumberDana": "Tabungan pemilik"
+   }
+  ]
+ }
+]

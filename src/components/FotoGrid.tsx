@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { api, ApiError, homeId, KIND, LIVE } from "@/lib/api";
 import { deleteDraft, loadDrafts, saveDraft } from "@/lib/drafts";
 import { cekKualitas, rataTerang } from "@/lib/engine/foto";
 import { useJourney } from "@/lib/journey";
@@ -20,6 +21,20 @@ function lokasi() {
   });
 }
 
+const PENDING = "tapak-foto-tertunda";
+const pending = (): string[] => { try { return JSON.parse(localStorage.getItem(PENDING) ?? "[]"); } catch { return []; } };
+const setPending = (l: string[]) => { try { localStorage.setItem(PENDING, JSON.stringify(l)); } catch { /* abaikan */ } };
+
+type Draft = Awaited<ReturnType<typeof loadDrafts>>[number];
+const kindOf = (id: string) => KIND[Number(id.split("-")[1])];
+
+async function kirim(d: Draft, offline: boolean) {
+  const hid = homeId();
+  const kind = kindOf(d.id);
+  if (!hid || !kind) return null;
+  return api.uploadPhoto(hid, { kind, file: d.blob, lat: d.lat, lng: d.lng, accuracyM: d.accuracyM, takenAt: d.at, clientId: `${hid}-${d.id}-${d.at}`, offline });
+}
+
 export function FotoGrid({ prefix = "titik", slots = TITIK, wajibLokasi }: { prefix?: string; slots?: string[]; wajibLokasi?: boolean }) {
   const { j, set } = useJourney();
   const [urls, setUrls] = useState<Record<string, string>>({});
@@ -34,6 +49,11 @@ export function FotoGrid({ prefix = "titik", slots = TITIK, wajibLokasi }: { pre
       const m: Record<string, string> = {};
       for (const d of list) if (d.id.startsWith(prefix)) { const u = URL.createObjectURL(d.blob); m[d.id] = u; made.push(u); }
       setUrls(m);
+      if (LIVE && prefix === "titik" && navigator.onLine) {
+        const tertunda = pending();
+        Promise.all(list.filter((d) => tertunda.includes(d.id)).map((d) => kirim(d, true).then(() => d.id).catch(() => null)))
+          .then((ok) => setPending(tertunda.filter((id) => !ok.includes(id))));
+      }
     }).catch(() => {});
     return () => { dead = true; made.forEach(URL.revokeObjectURL); };
   }, [prefix]);
@@ -46,9 +66,21 @@ export function FotoGrid({ prefix = "titik", slots = TITIK, wajibLokasi }: { pre
     const k = cekKualitas(t);
     if (!k.lolos) { setPesan(k.pesan); set({ foto: { ...j.foto, [aktif]: { lolos: false, terang: t } } }); return; }
     const loc = j.izin.lokasiFoto || wajibLokasi ? await lokasi() : {};
-    await saveDraft({ id: aktif, blob: file, at: Date.now(), ...loc });
+    const draft = { id: aktif, blob: file, at: Date.now(), ...loc };
+    await saveDraft(draft);
     setUrls((s) => ({ ...s, [aktif]: URL.createObjectURL(file) }));
-    set({ foto: { ...j.foto, [aktif]: { lolos: true, terang: t } } });
+    let lolos = true;
+    if (LIVE && prefix === "titik") {
+      if (!homeId()) return setPesan("Isi data rumah dulu sebelum mengambil foto.");
+      try {
+        const r = await kirim(draft, false);
+        if (r && !r.valid) { lolos = false; setPesan(!r.location_ok ? "Foto belum lolos cek lokasi. Ambil foto di rumahmu." : "Foto belum lolos cek waktu. Ambil ulang foto."); }
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 0) { setPending([...new Set([...pending(), aktif])]); setPesan("Foto tersimpan di perangkat dan dikirim saat ada sinyal."); }
+        else { lolos = false; setPesan(e instanceof ApiError ? e.message : "Foto gagal dikirim."); }
+      }
+    }
+    set({ foto: { ...j.foto, [aktif]: { lolos, terang: t } } });
   }
 
   async function hapus(id: string) {

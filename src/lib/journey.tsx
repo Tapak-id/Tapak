@@ -5,11 +5,15 @@ import { profilRumah } from "./demo.ts";
 // Progres pemilik di perangkat. Saat backend siap, isi ini dikirim ke API; bentuk datanya tetap.
 export type Journey = {
   telepon: string;
+  kodeWilayah: string;
   izin: { lokasiFoto: boolean; saranAi: boolean; penelitian: boolean };
-  profil: { penghuni: number; ukuran: number; statusTanah: string; air: string; jamban: string };
+  profil: { penghuni: number; ukuran: number; panjang: number; lebar: number; bahanAtap: string; statusTanah: string; air: string; jamban: string };
   foto: Record<string, { lolos: boolean; terang: number }>;
   jawabanAi: Record<string, "ya" | "ubah" | "manual">;
   tabunganPerBulan: number;
+  lembagaId: number | null;
+  lembagaNama: string;
+  tahapDiajukan: number[];
   bagikan: { kondisiFoto: boolean; rencana: boolean; tanahTabungan: boolean };
   toko: number;
   totalNota: number;
@@ -19,9 +23,10 @@ export type Journey = {
 
 const awal: Journey = {
   telepon: "",
+  kodeWilayah: "",
   izin: { lokasiFoto: true, saranAi: true, penelitian: false },
-  profil: { penghuni: profilRumah.penghuni, ukuran: profilRumah.panjangM * profilRumah.lebarM, statusTanah: "Warisan (girik)", air: "Sumur", jamban: "Belum ada tangki" },
-  foto: {}, jawabanAi: {}, tabunganPerBulan: 250_000,
+  profil: { penghuni: profilRumah.penghuni, ukuran: profilRumah.panjangM * profilRumah.lebarM, panjang: profilRumah.panjangM, lebar: profilRumah.lebarM, bahanAtap: "Seng", statusTanah: "Warisan (girik)", air: "Sumur", jamban: "Belum ada tangki" },
+  foto: {}, jawabanAi: {}, tabunganPerBulan: 250_000, lembagaId: null, lembagaNama: "", tahapDiajukan: [],
   bagikan: { kondisiFoto: true, rencana: true, tanahTabungan: true },
   toko: 2, totalNota: 0, upahTukang: 0, sesudah: {},
 };
@@ -32,7 +37,7 @@ const KEY = "tapak-journey-v1";
 export function JourneyProvider({ children }: { children: ReactNode }) {
   const [j, setJ] = useState<Journey>(awal);
   useEffect(() => {
-    try { const raw = localStorage.getItem(KEY); if (raw) setJ({ ...awal, ...JSON.parse(raw) }); } catch { /* abaikan */ }
+    try { const raw = localStorage.getItem(KEY); if (raw) { const t = JSON.parse(raw); setJ({ ...awal, ...t, profil: { ...awal.profil, ...t.profil } }); } } catch { /* abaikan */ }
   }, []);
   const set = useCallback((p: Partial<Journey>) => setJ((s) => {
     const n = { ...s, ...p };

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: tapak
+      POSTGRES_PASSWORD: tapak
+      POSTGRES_DB: tapak
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+  api:
+    build: .
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://tapak:tapak@db:5432/tapak
+      UPLOAD_DIR: /data/uploads
+      TAPAK_SECRET: ganti-ini
+      TAPAK_WORKER: celery
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+    volumes: [uploads:/data/uploads]
+    depends_on: [db, redis]
+  worker:
+    build: .
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    environment: *env
+    volumes: [uploads:/data/uploads]
+    depends_on: [db, redis]
+volumes:
+  pgdata:
+  uploads:

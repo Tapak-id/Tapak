@@ -1,0 +1,82 @@
+{
+  "versi": "aturan-contoh",
+  "catatan": "Nilai contoh, diisi dan ditinjau Tim dan penasihat teknis. Bukan angka tetap produk.",
+  "luasMinPerPenghuniM2": 7.2,
+  "airLayak": [
+    "ledeng",
+    "sumur bor",
+    "air kemasan",
+    "mata air terlindung"
+  ],
+  "jambanLayak": [
+    "leher angsa + septik"
+  ],
+  "materialLayak": [
+    "beton",
+    "bata",
+    "genteng",
+    "seng",
+    "kayu kelas kuat"
+  ],
+  "urutan": [
+    "keselamatan",
+    "kesehatan",
+    "kenyamanan"
+  ],
+  "ambang": {
+    "jarakM": 50,
+    "terang": 60,
+    "yakin": 0.75,
+    "tanya": 0.5,
+    "umurFotoDetik": 600
+  },
+  "kelompokTahap": {
+    "atap": "keselamatan",
+    "jamban": "kesehatan",
+    "septik": "kesehatan",
+    "lantai": "kenyamanan",
+    "dinding": "kenyamanan"
+  },
+  "kataKenyamanan": [
+    "lantai",
+    "dinding",
+    "plester"
+  ],
+  "atap": {
+    "tritisanM": 0.3,
+    "kemiringan": 1.06,
+    "sengEfektifPerLembarM2": 1.1,
+    "cadangan": 0.08,
+    "kodeSeng": "M01"
+  },
+  "sinonimPekerjaan": {
+    "atap": [
+      "atap"
+    ],
+    "sanitasi": [
+      "jamban",
+      "septik",
+      "sanitasi"
+    ],
+    "jamban": [
+      "jamban",
+      "septik"
+    ],
+    "lantai": [
+      "lantai"
+    ],
+    "dinding": [
+      "dinding"
+    ],
+    "air": [
+      "air"
+    ]
+  },
+  "areaStruktural": [
+    "atap",
+    "dinding"
+  ],
+  "wajibCekTukangKelompok": [
+    "keselamatan"
+  ]
+}
