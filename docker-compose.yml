@@ -1,0 +1,21 @@
+# Frontend saja. Backend (Go) dan AI (Python) ada di repo masing-masing dan
+# bergabung lewat jaringan docker "tapak" yang sama.
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://trytapak.com}
+        NEXT_PUBLIC_USE_MOCK: ${NEXT_PUBLIC_USE_MOCK:-true}
+        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://backend:8080}
+        AI_INTERNAL_URL: ${AI_INTERNAL_URL:-http://ai:8000}
+    container_name: tapak_frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [tapak]
+
+networks:
+  tapak:
+    name: tapak
+    external: false

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2a2f;
+  --color-muted: #5b6b70;
+  --color-line: #dfe6e4;
+  --color-surface: #f4f7f6;
+  --color-brand: #0f5c5a;
+  --color-brand-dark: #0a4341;
+  --color-brand-soft: #dff0ee;
+  --color-clay: #c4552d;
+  --color-clay-soft: #fbe6dc;
+  --color-ok: #1f7a4d;
+  --color-warn: #b7791f;
+  --color-bad: #b42318;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html { color-scheme: light; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-clay); outline-offset: 2px; }
+button, a, input, select, label { min-height: 0; }
+.tap { min-height: 44px; min-width: 44px; }
