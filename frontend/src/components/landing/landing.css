@@ -4,9 +4,11 @@
 .lp h1, .lp h2 { font-family: Newsreader, Georgia, serif; font-weight: 300; letter-spacing: -.05em; margin: 0; }
 .lp-hero { position: relative; height: 96.8u; overflow: hidden; background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 82%, #2a5bf0 100%); color: #fff; text-align: center; }
 .lp-nav { position: relative; z-index: 8; height: 6.6u; padding: 0 1.4u; display: flex; align-items: center; }
-.lp-logo { display: inline-flex; align-items: center; gap: 1u; font-size: 1.9u; font-weight: 500; color: #fff; }
-.lp-logo i { width: 3.2u; height: 3.2u; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-.lp-logo svg { width: 1.8u; height: 1.8u; }
+.lp-logo { display: inline-flex; align-items: center; gap: 1.1u; color: #fff; }
+.lp-logo b { font-size: 2.3u; font-weight: 700; letter-spacing: -.02em; }
+.lp-logo i { width: 4.4u; height: 4.4u; min-width: 36px; min-height: 36px; border-radius: 1.3u; background: #fff; display: grid; place-items: center; box-shadow: 0 .4u 1.2u rgba(0,10,80,.25); }
+.lp-logo svg { width: 3.4u; height: 3.4u; min-width: 28px; min-height: 28px; }
+html:has(.lp) { scroll-behavior: smooth; }
 .lp-links { margin-left: 8.6u; display: flex; gap: 2.7u; font-size: 1.12u; text-transform: uppercase; letter-spacing: .04em; }
 .lp-links a { color: #fff; opacity: .9; } .lp-links a:hover { opacity: 1; }
 .lp-nav-r { margin-left: auto; display: flex; gap: 1u; }
