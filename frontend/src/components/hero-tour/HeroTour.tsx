@@ -157,7 +157,7 @@ export default function HeroTour() {
     {!portrait && <div className="ht-cap" aria-live="polite">{caption}</div>}
     <div ref={frame} className={`ht-frame${portrait ? " ht-portrait" : ""}`} role="region" aria-label="Demo interaktif Tapak: tur singkat dari saran AI sampai keputusan pendanaan. Anda bisa menggunakan aplikasinya langsung.">
       <div ref={inner} className="ht-inner" style={{ width: dims.current.w, height: dims.current.h }}>
-        <div ref={stage} className="ht-stage" style={{ width: dims.current.w, height: dims.current.h }}>
+        <div className="ht-stage" style={{ width: dims.current.w, height: dims.current.h }}>
           {portrait && <div className="ht-side" aria-live="polite">{caption}</div>}
           <div className="ht-phone">
             <i className="ht-btn ht-b1" /><i className="ht-btn ht-b2" /><i className="ht-btn ht-b3" /><i className="ht-btn ht-b4" />
@@ -165,11 +165,14 @@ export default function HeroTour() {
               <div className="ht-screen">
                 <div className="ht-status" aria-hidden="true"><b>9:41</b><span>5G ▂▄▆ ▭</span></div>
                 <div className="ht-island" aria-hidden="true" />
-                <div ref={scroller} className="ht-scroll">
-                  <AppRouterContext.Provider value={router}>
-                    <JourneyProvider key={round} persist={false}><View /></JourneyProvider>
-                  </AppRouterContext.Provider>
-                </div>
+                {/* Kamera hanya memperbesar isi layar; bodi HP tetap utuh */}
+                <div className="ht-clip"><div ref={stage} className="ht-zoom">
+                  <div ref={scroller} className="ht-scroll">
+                    <AppRouterContext.Provider value={router}>
+                      <JourneyProvider key={round} persist={false}><View /></JourneyProvider>
+                    </AppRouterContext.Provider>
+                  </div>
+                </div></div>
                 <div className="ht-glare" aria-hidden="true" />
                 <div className="ht-home" aria-hidden="true" />
                 {toast && <div className="ht-toast" role="status">{toast}</div>}

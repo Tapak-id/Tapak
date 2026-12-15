@@ -40,7 +40,7 @@ export function createEngine(o: {
 
   // Posisi elemen di dalam stage (tanpa pengaruh kamera yang sedang aktif dan skala frame).
   const place = (el: Element): Box => {
-    const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), f = k() * (sr.width / (dims.current.w * k()));
+    const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), f = k() * (sr.width / stage.offsetWidth);
     return { x: (r.left - sr.left) / f, y: (r.top - sr.top) / f, w: r.width / f, h: r.height / f };
   };
 
@@ -49,7 +49,7 @@ export function createEngine(o: {
     // box ke tengah frame; null = kembali ke scale 1. Translasi dibatasi supaya tepi frame tak terlihat.
     zoomTo(box: Box | null, scale: number, ms: number, signal: AbortSignal) {
       let s = 1, x = 0, y = 0;
-      const { w: W, h: H } = dims.current;
+      const W = stage.offsetWidth, H = stage.offsetHeight;
       if (box) {
         s = scale;
         x = Math.min(0, Math.max(W - W * s, W / 2 - (box.x + box.w / 2) * s));
@@ -100,7 +100,7 @@ export function createEngine(o: {
 
   // Gulir layar HP supaya elemen berada di tengah, tunggu sampai berhenti.
   async function reveal(el: Element, signal: AbortSignal) {
-    const r = el.getBoundingClientRect(), sc = scroller.getBoundingClientRect(), f = k() * (stage.getBoundingClientRect().width / (dims.current.w * k()));
+    const r = el.getBoundingClientRect(), sc = scroller.getBoundingClientRect(), f = k() * (stage.getBoundingClientRect().width / stage.offsetWidth);
     const delta = (r.top + r.height / 2 - (sc.top + sc.height / 2)) / f;
     const top = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + delta));
     if (Math.abs(top - scroller.scrollTop) < 2) return;
