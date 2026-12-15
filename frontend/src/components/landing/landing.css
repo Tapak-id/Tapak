@@ -181,14 +181,16 @@ html:has(.lp) { scroll-behavior: smooth; }
 /* Frame laptop: lebar di kanan, tengah vertikal */
 .lp .ht-frame.ht-laptop { position: absolute; right: 0; top: 40%; transform: translateY(-50%); width: 60u; height: auto; aspect-ratio: 1260 / 820; overflow: visible; }
 @media (max-width: 960px) {
-  .lp .ht-frame.ht-laptop { right: auto; left: 50%; top: 26%; width: min(94vw, 44u); transform: translate(-50%, -50%); }
+  .lp .ht-frame.ht-laptop { right: auto; left: 50%; top: auto; bottom: 13u; width: min(96vw, 45u); transform: translateX(-50%); }
+  .lp .ht-cap.lap { top: auto; bottom: calc(13u + min(96vw, 45u) * .651 + 1.5u); }
   .lp .ht-row { display: contents; }
   .lp .ht-role { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
 }
 /* Desktop: caption menempel di sisi kiri perangkat (HP atau laptop) */
 @media (min-width: 961px) {
   .lp .ht-cap { left: auto; right: calc(100% + 3u); top: 30u; width: 34u; text-align: right; }
-  .lp .ht-cap.lap { right: 63u; top: 33u; }
+  .lp .ht-cap.lap { right: 71u; top: 33u; }
+  .lp .ht-frame.ht-laptop { top: 3u; width: 68u; transform: none; }
   .lp .ht-cap p { margin-left: auto; }
   .lp .ht-cap .ht-dots, .lp .ht-cap .ht-row { justify-content: flex-end; }
 }
