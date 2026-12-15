@@ -2,6 +2,8 @@
 import "@fontsource/newsreader/300.css";
 import "@fontsource-variable/geist/index.css";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { Mascot } from "../Mascot";
 import { useEffect, useRef } from "react";
 import Grass from "./Grass";
 import "./landing.css";
@@ -46,6 +48,9 @@ export default function Landing() {
   return (
     <div className="lp">
       <section className="lp-hero" ref={hero}>
+        <Link href="/" className="lp-logo lp-logo-solo" aria-label="Tapak, ke beranda">
+          <i><Mascot size={36} /></i><b>Tapak</b>
+        </Link>
         <div className="lp-copy">
           <span className="lp-badge" style={{ animationDelay: "0s" }}><i><svg viewBox="0 0 24 24" fill="none" stroke="#0050fd" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg></i>PERBAIKAN RUMAH BERTAHAP</span>
           <h1 style={{ animationDelay: ".07s" }}>Perbaikan rumah yang<br />mengikuti kemampuan</h1>
