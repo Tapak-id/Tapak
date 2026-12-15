@@ -92,3 +92,51 @@ export async function runTour(e: Engine, signal: AbortSignal, step: (i: number) 
   e.cursor.show(false);
   await sleep(5000, signal);
 }
+
+export const STEPS_LEMBAGA = [
+  ["Berkas masuk", "Pengajuan dari pemilik rumah tampil rapi, lengkap dengan statusnya."],
+  ["Cek kelengkapan", "Hanya data yang diizinkan pemilik yang terlihat. Alamat dan nomor HP tetap tertutup."],
+  ["Tetapkan pendanaan", "Lembaga menentukan nominal tiap tahap sesuai plafon program."],
+  ["Keputusan tersimpan", "Pemilik rumah langsung diberi tahu. Dana cair per tahap."],
+] as const;
+
+export async function runTourLembaga(e: Engine, signal: AbortSignal, step: (i: number) => void) {
+  const { camera, pointAt, click, waitFor, reveal, place, pad, sleep } = e;
+  const zoom = (box: ReturnType<typeof place> | null, s = 1.7) => camera.zoomTo(box, s, 900, signal);
+  const focus = async (el: HTMLElement, s: number) => { await reveal(el, signal); await zoom(pad(place(el), 14), s); };
+  const out = () => zoom(null);
+
+  await sleep(900, signal);
+  step(0);
+  await focus(await waitFor('[data-tour="baris"]', signal), 1.7);
+  await sleep(1600, signal);
+  await out();
+
+  step(1);
+  await focus(await waitFor('[data-tour="berkas"]', signal), 1.6);
+  await sleep(1800, signal);
+  await out();
+
+  const lanjut = await waitFor('[data-tour="lanjut-dana"]', signal);
+  await focus(lanjut, 1.9);
+  await pointAt(lanjut, 800, signal);
+  await sleep(450, signal);
+  step(2);
+  await click(lanjut, signal);
+  await out();
+
+  await focus(await waitFor('[data-tour="tabel-dana"]', signal), 1.5);
+  await sleep(1600, signal);
+  await out();
+  const simpan = await waitFor('[data-tour="simpan-keputusan"]', signal);
+  await focus(simpan, 2);
+  await pointAt(simpan, 800, signal);
+  await sleep(450, signal);
+  step(3);
+  await click(simpan, signal);
+
+  await waitFor('[data-tour="tersimpan"]', signal);
+  await out();
+  e.cursor.show(false);
+  await sleep(5000, signal);
+}

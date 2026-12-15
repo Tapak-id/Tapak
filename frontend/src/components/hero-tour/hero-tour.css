@@ -37,3 +37,24 @@
 .ht-frame .ht-scroll div[style*="100dvh"] { min-height: 0 !important; }
 .ht-frame .ht-scroll > div { min-height: 100% !important; }
 .ht-home { position: absolute; left: 50%; bottom: 8px; z-index: 5; width: 124px; height: 5px; margin-left: -62px; border-radius: 3px; background: #0b1f6b; opacity: .4; pointer-events: none; }
+
+/* Monitor komputer (versi lembaga): layar lebar, bodi logam, penyangga */
+.ht-lid { position: absolute; left: 50px; top: 10px; width: 1160px; height: 700px; padding: 4px; border-radius: 22px; background: linear-gradient(135deg, #eceef2 0%, #9a9ea9 14%, #f4f5f8 32%, #7d818c 52%, #d4d7de 74%, #8b8f9a 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.45), inset 0 0 3px 1px rgba(255,255,255,.9); }
+.ht-lbezel { position: relative; width: 100%; height: 100%; padding: 18px 18px 44px; border-radius: 19px; background: #07080c; box-shadow: inset 0 0 0 2px #1b1d24; }
+.ht-cam { position: absolute; left: 50%; top: 5px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #1b2030; box-shadow: inset 0 0 2px #3a4a78; }
+.ht-lscreen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 4px; background: var(--bg, #eef3ff); color: var(--color-ink); }
+.ht-laptop .ht-clip { top: 0; }
+/* Penyangga monitor: leher + kaki */
+.ht-base { position: absolute; left: 0; right: 0; top: 710px; height: 110px; }
+.ht-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 170px; height: 74px; margin-left: -85px; background: linear-gradient(90deg, #8b8f9a 0%, #e9ebf0 30%, #f6f7f9 50%, #b9bcc6 80%, #8b8f9a 100%); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); box-shadow: inset 0 8px 10px -4px rgba(0,0,0,.35); }
+.ht-base i { position: absolute; left: 50%; top: 70px; width: 330px; height: 18px; margin-left: -165px; border-radius: 50%; background: linear-gradient(180deg, #f4f5f8 0%, #aeb2bc 70%, #8b8f9a 100%); box-shadow: 0 14px 18px -6px rgba(2,12,80,.45); }
+/* Layar lembaga: sidebar dan grid mengikuti lebar layar demo, bukan viewport asli */
+.ht-laptop .ht-scroll .h-dvh { height: 100%; }
+.ht-laptop .ht-scroll .min-h-dvh { min-height: 100%; }
+.ht-laptop .ht-scroll .xl\:grid-cols-\[1fr_380px\] { grid-template-columns: 1fr 380px; }
+.ht-laptop .ht-scroll .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ht-laptop .ht-scroll .max-lg\:w-\[72px\] { width: 256px; }
+.ht-laptop .ht-scroll .max-lg\:sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+.ht-laptop .ht-scroll .max-lg\:hidden { display: flex; }
+.ht-laptop .ht-scroll .max-md\:p-4 { padding: 2rem; }
+.ht-laptop .ht-scroll > div { min-height: 100% !important; }

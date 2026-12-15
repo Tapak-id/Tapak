@@ -13,9 +13,9 @@ function Contoh() {
   const total = Object.values(nom).reduce((a, b) => a + b, 0);
   const lewat = total > program.plafon;
   return (
-    <DesktopShell title="Tetapkan pendanaan" action={<button className="dbtn" type="button" disabled={lewat} onClick={() => setOk(true)}>Simpan keputusan</button>}>
+    <DesktopShell title="Tetapkan pendanaan" action={<button className="dbtn" data-tour="simpan-keputusan" type="button" disabled={lewat} onClick={() => setOk(true)}>Simpan keputusan</button>}>
       <div className="mb-4 grid grid-cols-3 gap-3"><Stat label="Diajukan" value={`${jt(rab.reduce((a, t) => a + t.atas, 0))}, 3 tahap`} /><Stat label="Plafon program" value={jt(program.plafon)} /><Stat label="Didanai" value={<span className={lewat ? "text-bad" : ""}>{jt(total)}</span>} /></div>
-      <div className="card" role="table">
+      <div className="card" role="table" data-tour="tabel-dana">
         <div className="tr th" role="row" style={{ gridTemplateColumns: "1.4fr 1fr 1.6fr 1fr" }}>{["Tahap", "Jumlah", "Pencairan", "Keputusan"].map((h) => <span key={h}>{h}</span>)}</div>
         {rab.map((t) => (
           <div key={t.tahap} className="tr" role="row" style={{ gridTemplateColumns: "1.4fr 1fr 1.6fr 1fr" }}>
@@ -27,7 +27,7 @@ function Contoh() {
         ))}
       </div>
       {lewat && <p role="alert" className="mt-3 font-semibold text-bad">Total melebihi plafon program ({jt(program.plafon)}).</p>}
-      <p className="t-sec mt-3">{ok ? "Keputusan tersimpan. Pemilik diberi tahu." : "Pencairan lewat sistem keuangan lembaga. Aplikasi hanya mencatat keputusan."}</p>
+      <p className="t-sec mt-3" data-tour={ok ? "tersimpan" : undefined}>{ok ? "Keputusan tersimpan. Pemilik diberi tahu." : "Pencairan lewat sistem keuangan lembaga. Aplikasi hanya mencatat keputusan."}</p>
     </DesktopShell>
   );
 }
