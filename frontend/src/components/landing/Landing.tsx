@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Grass from "./Grass";
+import { Mascot } from "../Mascot";
 import "./landing.css";
 
 // Tur interaktif memuat komponen asli app, jadi hanya dimuat di browser.
@@ -49,7 +50,7 @@ export default function Landing() {
       <section className="lp-hero" ref={hero}>
         <nav className="lp-nav" aria-label="Utama">
           <Link href="/" className="lp-logo">
-            <i><svg viewBox="0 0 24 24" fill="#1b48e8" aria-hidden="true"><path d="M12 3l7 8h-4.5v6h-5v-6H5z" /></svg></i>Tapak
+            <i><Mascot size={26} /></i>Tapak
           </Link>
           <div className="lp-links"><a href="#manfaat">Produk</a><a href="#manfaat">Manfaat</a><a href="#manfaat">Solusi</a><a href="#manfaat">Harga</a><a href="#manfaat">Sumber</a></div>
           <div className="lp-nav-r"><Link href="/lembaga/masuk" className="lp-login">Masuk</Link><Link href="/masuk" className="lp-get">Mulai</Link></div>

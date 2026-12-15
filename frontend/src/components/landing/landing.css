@@ -5,8 +5,8 @@
 .lp-hero { position: relative; height: 100dvh; overflow: hidden; background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 82%, #2a5bf0 100%); color: #fff; text-align: center; }
 .lp-nav { position: relative; z-index: 8; height: 6.6u; padding: 0 1.4u; display: flex; align-items: center; }
 .lp-logo { display: inline-flex; align-items: center; gap: 1u; font-size: 1.9u; font-weight: 500; color: #fff; }
-.lp-logo i { width: 3.2u; height: 3.2u; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-.lp-logo svg { width: 1.8u; height: 1.8u; }
+.lp-logo i { width: 3.6u; height: 3.6u; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.lp-logo svg { width: 2.6u; height: 2.6u; }
 .lp-links { margin-left: 8.6u; display: flex; gap: 2.7u; font-size: 1.12u; text-transform: uppercase; letter-spacing: .04em; }
 .lp-links a { color: #fff; opacity: .9; } .lp-links a:hover { opacity: 1; }
 .lp-nav-r { margin-left: auto; display: flex; gap: 1u; }
