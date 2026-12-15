@@ -1,7 +1,7 @@
 // Mesin tur: kamera, kursor, dan helper. Murni DOM + Web Animations API, tanpa dependensi.
 // Semua koordinat dalam "piksel demo" (frame 1000 x H); faktor skala frame ke layar = k.
 export const LANDSCAPE = { w: 620, h: 900 };
-export const PORTRAIT = { w: 400, h: 900 };
+export const PORTRAIT = { w: 400, h: 800 };
 export type Dims = { w: number; h: number };
 export const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 

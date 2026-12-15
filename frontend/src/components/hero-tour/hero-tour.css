@@ -2,9 +2,6 @@
 .ht-frame { position: relative; width: 100%; height: 100%; overflow: hidden; color: #fff; font-family: var(--font-sans); text-align: left; line-height: 1.5; isolation: isolate; }
 .ht-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
 .ht-stage { position: absolute; inset: 0; }
-.ht-side { position: absolute; left: 22px; top: 14px; width: 260px; }
-.ht-side h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.2; margin: 0 0 12px; color: #fff; letter-spacing: -.01em; }
-.ht-side p { font-size: 17px; color: rgba(255,255,255,.86); margin: 0 0 24px; }
 .ht-dots { display: flex; gap: 8px; }
 .ht-dots i { width: 28px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); transition: background .3s; }
 .ht-dots i.on { background: #fff; }
@@ -25,28 +22,18 @@
 .ht-cursor { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .25s; transform: translate(900px, 460px); }
 .ht-cursor svg { display: block; transform-origin: 3px 3px; filter: drop-shadow(0 3px 4px rgba(6, 18, 51, .35)); }
 .ht-ripple { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; margin: 0; border-radius: 50%; background: rgba(0, 80, 253, .35); opacity: 0; z-index: 19; pointer-events: none; }
-.ht-ctl { position: absolute; left: 10px; bottom: 10px; z-index: 30; display: flex; gap: 6px; }
-.ht-ctl button { font: 600 12px/1 var(--font-sans); height: 28px; padding: 0 12px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .92); color: var(--color-navy); box-shadow: 0 2px 8px rgba(6, 24, 120, .2); cursor: pointer; }
-.ht-ctl button:hover { background: #fff; }
 /* Lawan gaya .lp h1/h2 (serif tipis) supaya layar app di dalam frame tampil seperti aslinya */
 .ht-frame .ht-scroll h1, .ht-frame .ht-scroll h2 { font-family: var(--font-sans); font-weight: 600; letter-spacing: normal; }
 .ht-frame .ht-scroll .t-title { font-family: var(--font-display); font-weight: 700; }
-.ht-frame .ht-side h2 { font-weight: 700; letter-spacing: -.01em; }
 .ht-frame .ht-scroll a { color: inherit; }
 .ht-frame .ht-scroll a.btn, .ht-frame .ht-scroll a.btn-o { color: #fff; }
 .ht-frame .ht-scroll a.btn-o { color: var(--color-ink); }
 
 /* Potret (layar sempit): HP penuh, caption ringkas di atas */
-.ht-portrait .ht-side { left: 20px; top: 12px; width: 250px; }
-.ht-portrait .ht-side h2 { font-size: 20px; margin: 0 0 4px; }
-.ht-portrait .ht-side p { font-size: 13px; margin: 0 0 8px; line-height: 1.35; }
-.ht-portrait .ht-dots i { width: 22px; height: 5px; }
-.ht-portrait .ht-phone { border-radius: 56px; }
+.ht-portrait .ht-phone { top: 4px; left: 6px; width: 388px; height: 792px; border-radius: 56px; }
 .ht-portrait .ht-bezel { border-radius: 52px; padding: 10px; } .ht-portrait .ht-screen { border-radius: 42px; }
-.ht-portrait .ht-ctl { left: auto; right: 12px; top: 12px; bottom: auto; }
 
 /* Layar app mengisi tinggi layar HP; tombol aksi menempel di bawah seperti di app asli */
 .ht-frame .ht-scroll div[style*="100dvh"] { min-height: 0 !important; }
 .ht-frame .ht-scroll > div { min-height: 100% !important; }
 .ht-home { position: absolute; left: 50%; bottom: 8px; z-index: 5; width: 124px; height: 5px; margin-left: -62px; border-radius: 3px; background: #0b1f6b; opacity: .4; pointer-events: none; }
-.ht-portrait .ht-phone { top: 104px; height: 780px; left: 6px; width: 388px; }

@@ -145,20 +145,27 @@ export default function HeroTour() {
   }, [mode]);
 
   const View = VIEWS[view];
+  const ctl = !reduced && (
+    <div className="ht-ctl">
+      {mode === "manual"
+        ? <button type="button" onClick={() => setMode("playing")}>Putar ulang tur</button>
+        : <button type="button" onClick={() => { ac.current?.abort(); engine.current?.cursor.show(false); engine.current?.camera.zoomTo(null, 1, 300, new AbortController().signal).catch(() => {}); setMode("manual"); setView("keputusan"); setStep(5); }}>Lompat ke akhir</button>}
+    </div>
+  );
   const caption = (
     <>
       <h2>{STEPS[step][0]}</h2>
       <p>{STEPS[step][1]}</p>
       <div className="ht-dots" aria-hidden="true">{STEPS.map((_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
+      {ctl}
     </>
   );
   return (
     <div className="ht-root">
-    {!portrait && <div className="ht-cap" aria-live="polite">{caption}</div>}
+    <div className="ht-cap" aria-live="polite">{caption}</div>
     <div ref={frame} className={`ht-frame${portrait ? " ht-portrait" : ""}`} role="region" aria-label="Demo interaktif Tapak: tur singkat dari saran AI sampai keputusan pendanaan. Anda bisa menggunakan aplikasinya langsung.">
       <div ref={inner} className="ht-inner" style={{ width: dims.current.w, height: dims.current.h }}>
         <div className="ht-stage" style={{ width: dims.current.w, height: dims.current.h }}>
-          {portrait && <div className="ht-side" aria-live="polite">{caption}</div>}
           <div className="ht-phone">
             <i className="ht-btn ht-b1" /><i className="ht-btn ht-b2" /><i className="ht-btn ht-b3" /><i className="ht-btn ht-b4" />
             <div className="ht-bezel">
@@ -183,12 +190,6 @@ export default function HeroTour() {
         <div ref={rippleEl} className="ht-ripple" aria-hidden="true" />
         <div ref={cursorEl} className="ht-cursor" aria-hidden="true"><Arrow /></div>
       </div>
-      {!reduced && (
-        <div className="ht-ctl">
-          {mode === "manual" ? <button type="button" onClick={() => { setMode("playing"); }}>Putar ulang tur</button>
-            : <button type="button" onClick={() => { ac.current?.abort(); engine.current?.cursor.show(false); engine.current?.camera.zoomTo(null, 1, 300, new AbortController().signal).catch(() => {}); setMode("manual"); setView("keputusan"); setStep(5); }}>Lompat ke akhir</button>}
-        </div>
-      )}
     </div>
     </div>
   );

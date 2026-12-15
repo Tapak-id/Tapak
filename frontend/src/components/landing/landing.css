@@ -129,9 +129,12 @@ html:has(.lp) { scroll-behavior: smooth; }
   .lp-uses h2 { font-size: 4.2u; } .lp-side { display: none; }
 }
 /* Caption desktop: di kiri HP, di luar frame (ukuran mengikuti --u hero) */
-.lp .ht-cap { position: absolute; right: calc(100% + 3u); bottom: 15u; width: 38u; color: #fff; text-align: left; }
+.lp .ht-cap { position: absolute; right: calc(100% + 3u); top: 50%; transform: translateY(-50%); width: 38u; color: #fff; text-align: left; }
 .lp .ht-cap h2 { font-family: var(--font-display); font-weight: 700; font-size: 3.2u; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 1u; color: #fff; }
 .lp .ht-cap p { font-size: 1.45u; line-height: 1.45; color: rgba(255,255,255,.86); margin: 0 0 2u; }
+.lp .ht-cap .ht-dots { display: flex; gap: .8u; }
+.lp .ht-cap .ht-ctl { margin-top: 2.4u; }
+.lp .ht-cap .ht-ctl button { font: 600 1.25u/1 var(--font-sans); height: 3.4u; min-height: 30px; padding: 0 1.8u; border: 0; border-radius: 99px; background: #fff; color: var(--color-navy); box-shadow: 0 .2u .8u rgba(0,10,80,.25); cursor: pointer; }
 .lp .ht-cap .ht-dots i { width: 2.6u; height: .55u; border-radius: .3u; }
 
 /* Layar sempit: susunan atas-bawah, HP penuh di bawah teks */
@@ -142,7 +145,14 @@ html:has(.lp) { scroll-behavior: smooth; }
   .lp-copy > p { display: none; }
   .lp-copy h1 { margin-top: 1.4u; font-size: 3.7u; }
   .lp-btns { margin-top: 1.8u; gap: 2u; }
-  .lp-dash-in { left: 50%; right: auto; top: 27u; bottom: auto; height: calc(100dvh - 28u); width: calc((100dvh - 28u) * .4444); margin-left: calc((100dvh - 28u) * -.2222); }
+  .lp-dash-in { left: 50%; right: auto; top: 33u; bottom: auto; height: calc(100dvh - 34u); width: calc((100dvh - 34u) * .5); margin-left: calc((100dvh - 34u) * -.25); }
+  .lp .ht-cap { right: auto; left: 50%; top: auto; bottom: 100%; transform: translateX(-50%); width: 44u; padding-bottom: 1.2u; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1.4u; row-gap: .9u; }
+  .lp .ht-cap h2 { grid-column: 1; font-size: 2.1u; margin: 0; }
+  .lp .ht-cap p { display: none; }
+  .lp .ht-cap .ht-dots { grid-column: 1 / -1; grid-row: 2; }
+  .lp .ht-cap .ht-ctl { grid-column: 2; grid-row: 1; margin: 0; }
+  .lp .ht-cap .ht-ctl button { font-size: 1.15u; height: 3.2u; padding: 0 1.4u; }
+  .lp .ht-cap .ht-dots i { width: 3.2u; height: .6u; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-copy > *, .lp-dash-in { animation: none; opacity: 1; }
