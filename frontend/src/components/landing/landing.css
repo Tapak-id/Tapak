@@ -189,8 +189,8 @@ html:has(.lp) { scroll-behavior: smooth; }
 /* Desktop: caption menempel di sisi kiri perangkat (HP atau laptop) */
 @media (min-width: 961px) {
   .lp .ht-cap { left: auto; right: calc(100% + 3u); top: 30u; width: 34u; text-align: right; }
-  .lp .ht-cap.lap { right: 71u; top: 33u; }
-  .lp .ht-frame.ht-laptop { top: 3u; width: 68u; transform: none; }
+  .lp .ht-cap.lap { right: 71u; top: 40u; }
+  .lp .ht-frame.ht-laptop { top: 18u; width: 68u; transform: none; }
   .lp .ht-cap p { margin-left: auto; }
   .lp .ht-cap .ht-dots, .lp .ht-cap .ht-row { justify-content: flex-end; }
 }
