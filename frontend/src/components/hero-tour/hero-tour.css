@@ -1,5 +1,5 @@
 .ht-root { position: relative; width: 100%; height: 100%; }
-.ht-frame { position: relative; width: 100%; height: 100%; overflow: hidden; color: #fff; font-family: var(--font-sans); text-align: left; line-height: 1.5; isolation: isolate; }
+.ht-frame { position: relative; z-index: 3; width: 100%; height: 100%; overflow: hidden; color: #fff; font-family: var(--font-sans); text-align: left; line-height: 1.5; isolation: isolate; }
 .ht-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
 .ht-stage { position: absolute; inset: 0; }
 .ht-dots { display: flex; gap: 8px; }
