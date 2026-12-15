@@ -3,7 +3,7 @@
 .lp a { text-decoration: none; cursor: pointer; }
 .lp h1, .lp h2 { font-family: Newsreader, Georgia, serif; font-weight: 300; letter-spacing: -.05em; margin: 0; }
 .lp-hero { position: relative; height: 100dvh; overflow: hidden; background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 82%, #2a6bff 100%); color: #fff; text-align: center; }
-.lp-nav { position: relative; z-index: 8; height: 6.6u; padding: 0 1.4u; display: flex; align-items: center; }
+.lp-nav { position: relative; z-index: 8; height: 6.6u; padding: 1u 11u 0 9u; display: flex; align-items: center; }
 .lp-logo { display: inline-flex; align-items: center; gap: 1.1u; color: #fff; }
 .lp-logo b { font-size: 2.3u; font-weight: 700; letter-spacing: -.02em; }
 .lp-logo i { width: 4.4u; height: 4.4u; min-width: 36px; min-height: 36px; background: none; display: grid; place-items: center; }
@@ -162,5 +162,4 @@ html:has(.lp) { scroll-behavior: smooth; }
 }
 
 .lp-grass.band { background: linear-gradient(180deg, transparent 0%, transparent 55%, #1f9d55 56%, #0f6b3a 100%); }
-.lp-logo-solo { position: absolute; z-index: 8; left: 9u; top: 3u; }
-@media (max-width: 960px) { .lp-logo-solo { left: 50%; transform: translateX(-50%); top: 2u; } }
+@media (max-width: 960px) { .lp-nav { padding: 1u 2.5u 0; } }
