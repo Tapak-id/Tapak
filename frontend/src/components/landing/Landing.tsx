@@ -55,7 +55,9 @@ export default function Landing() {
           <div className="lp-nav-r"><Link href="/lembaga/masuk" className="lp-login">Masuk</Link><Link href="/masuk" className="lp-get">Mulai</Link></div>
         </nav>
         <div className="lp-copy">
-          <h1 style={{ animationDelay: ".07s" }}>A free homeowner platform that plans affordable repairs and gives funding partners verified records, cost estimates and progress reports.</h1>
+          <span className="lp-badge" style={{ animationDelay: "0s" }}><i><svg viewBox="0 0 24 24" fill="none" stroke="#0050fd" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg></i>PERBAIKAN RUMAH BERTAHAP</span>
+          <h1 style={{ animationDelay: ".07s" }}>Perbaikan rumah yang<br />mengikuti kemampuan</h1>
+          <p style={{ animationDelay: ".14s" }}>Setiap rumah punya kondisi, biaya, dan pihak yang terlibat berbeda-beda.</p>
         </div>
         <div className="lp-dash-in" id="produk"><HeroTour /></div>
         <div className="lp-grass-pos" ref={grass}><Grass cursor={cursor} /></div>

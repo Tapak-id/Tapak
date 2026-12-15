@@ -20,7 +20,7 @@ html:has(.lp) { scroll-behavior: smooth; }
 @keyframes lp-rise { from { opacity: 0; transform: translateY(2u); } to { opacity: 1; transform: none; } }
 .lp-badge { height: 3.1u; padding: 0 1.4u 0 .4u; display: inline-flex; align-items: center; gap: .8u; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; font-size: 1.08u; letter-spacing: .04em; }
 .lp-badge i { width: 2.3u; height: 2.3u; border-radius: 50%; background: #fff; display: grid; place-items: center; } .lp-badge svg { width: 1.3u; height: 1.3u; }
-.lp-copy h1 { margin-top: 0; font-size: 4.3u; line-height: 1.08; max-width: 56u; }
+.lp-copy h1 { margin-top: 2.4u; font-size: 6.2u; line-height: .99; }
 .lp-copy > p { margin: 2.2u 0 0; font-size: 1.42u; color: rgba(255,255,255,.86); }
 .lp-btns { margin-top: 2.6u; display: flex; align-items: center; gap: 2.4u; }
 .lp-dark { height: 4u; padding: 0 2.2u; display: inline-flex; align-items: center; background: var(--ink); color: #fff; font-size: 1.3u; font-weight: 500; min-height: 36px; }
@@ -143,7 +143,7 @@ html:has(.lp) { scroll-behavior: smooth; }
   .lp-login { display: none; }
   .lp-copy { position: relative; left: auto; top: auto; width: auto; margin-top: 2u; align-items: center; text-align: center; }
   .lp-copy > p { display: none; }
-  .lp-copy h1 { margin-top: 1.4u; font-size: 2.35u; line-height: 1.15; }
+  .lp-copy h1 { margin-top: 1.4u; font-size: 3.7u; }
   .lp-btns { margin-top: 1.8u; gap: 2u; }
   .lp-grass-pos { width: max(calc(100vw + 8u), 130dvh); margin-left: calc(max(calc(100vw + 8u), 130dvh) / -2);  bottom: -16u; }
   .lp-dash-in { left: 50%; right: auto; top: 29u; bottom: auto; height: calc(100dvh - 30u); width: calc((100dvh - 30u) * .5); margin-left: calc((100dvh - 30u) * -.25); }
