@@ -163,3 +163,13 @@ html:has(.lp) { scroll-behavior: smooth; }
 
 .lp-grass.band { background: linear-gradient(180deg, transparent 0%, transparent 55%, #1f9d55 56%, #0f6b3a 100%); }
 @media (max-width: 960px) { .lp-nav { padding: 1u 2.5u 0; } }
+/* Latar hero biru muda (gradasi), teks jadi navy */
+.lp-hero { background: linear-gradient(180deg, #d9e4fc 0%, #e3ecfd 25%, #e8effd 50%, #edf2fd 75%, #f2f6fe 100%); color: var(--navy); }
+.lp-logo { color: var(--navy); }
+.lp-login { border-color: rgba(11,31,107,.28); color: var(--navy); } .lp-get { background: var(--navy); color: #fff; }
+.lp-badge { border-color: rgba(11,31,107,.22); background: rgba(255,255,255,.55); }
+.lp-copy > p { color: rgba(11,31,107,.78); }
+.lp .ht-cap, .lp .ht-cap h2 { color: var(--navy); }
+.lp .ht-cap p { color: rgba(11,31,107,.78); }
+.lp .ht-cap .ht-dots i { background: rgba(11,31,107,.18); } .lp .ht-cap .ht-dots i.on { background: var(--navy); }
+.lp .ht-cap .ht-ctl button { background: var(--navy); color: #fff; box-shadow: 0 .2u .8u rgba(11,31,107,.25); }
