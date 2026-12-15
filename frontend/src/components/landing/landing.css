@@ -146,7 +146,7 @@ html:has(.lp) { scroll-behavior: smooth; }
   .lp-copy h1 { margin-top: 1.4u; font-size: 3.7u; }
   .lp-btns { margin-top: 1.8u; gap: 2u; }
   .lp-grass-pos { width: max(calc(100vw + 8u), 130dvh); margin-left: calc(max(calc(100vw + 8u), 130dvh) / -2);  bottom: -16u; }
-  .lp-dash-in { left: 50%; right: auto; top: 29u; bottom: auto; height: calc(100dvh - 30u); width: calc((100dvh - 30u) * .5); margin-left: calc((100dvh - 30u) * -.25); }
+  .lp-dash-in { left: 50%; right: auto; top: 34.5u; bottom: auto; height: calc(100dvh - 35.5u); width: calc((100dvh - 35.5u) * .5); margin-left: calc((100dvh - 35.5u) * -.25); }
   .lp .ht-cap { right: auto; left: 50%; top: auto; bottom: 100%; transform: translateX(-50%); width: 44u; padding-bottom: 1.2u; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1.4u; row-gap: .9u; }
   .lp .ht-cap h2 { grid-column: 1; font-size: 2.1u; margin: 0; }
   .lp .ht-cap p { display: none; }
