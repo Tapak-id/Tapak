@@ -71,7 +71,7 @@ def _ai_call(path: str, area: str) -> dict:
     headers = {"X-Internal-Token": os.environ["TAPAK_AI_TOKEN"]} if os.getenv("TAPAK_AI_TOKEN") else {}
     with open(path, "rb") as f:
         r = httpx.post(
-            os.getenv("TAPAK_AI_URL", "http://ai:8000") + "/v1/photo-assessment",
+            os.getenv("TAPAK_AI_URL", "http://ai:8000").rstrip("/") + "/v1/photo-assessment",
             data={"area": area},
             files={"file": ("foto.jpg", f, "image/jpeg")},
             headers=headers,
@@ -104,7 +104,7 @@ def get_scorer(name: str | None = None):
         try:
             import httpx
 
-            httpx.get(os.getenv("TAPAK_AI_URL", "http://ai:8000") + "/health", timeout=3).raise_for_status()
+            httpx.get(os.getenv("TAPAK_AI_URL", "http://ai:8000").rstrip("/") + "/health", timeout=3).raise_for_status()
             return "ai", ai_scorer
         except Exception:
             return "simulasi-fallback", simulated_scorer

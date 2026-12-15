@@ -4,8 +4,8 @@ import "@fontsource-variable/geist/index.css";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import Grass from "./Grass";
 import { Mascot } from "../Mascot";
+import Grass from "./Grass";
 import "./landing.css";
 
 // Tur interaktif memuat komponen asli app, jadi hanya dimuat di browser.
@@ -49,24 +49,24 @@ export default function Landing() {
     <div className="lp">
       <section className="lp-hero" ref={hero}>
         <nav className="lp-nav" aria-label="Utama">
-          <Link href="/" className="lp-logo">
-            <i><Mascot size={26} /></i>Tapak
+          <Link href="/" className="lp-logo" aria-label="Tapak, ke beranda">
+            <i><Mascot size={36} /></i><b>Tapak</b>
           </Link>
-          <div className="lp-links"><a href="#manfaat">Produk</a><a href="#manfaat">Manfaat</a><a href="#manfaat">Solusi</a><a href="#manfaat">Harga</a><a href="#manfaat">Sumber</a></div>
+          <div className="lp-links"><a href="#produk">Produk</a><a href="#manfaat">Manfaat</a><a href="#untuk">Untuk siapa</a></div>
           <div className="lp-nav-r"><Link href="/lembaga/masuk" className="lp-login">Masuk</Link><Link href="/masuk" className="lp-get">Mulai</Link></div>
         </nav>
         <div className="lp-copy">
-          <span className="lp-badge" style={{ animationDelay: "0s" }}><i><svg viewBox="0 0 24 24" fill="none" stroke="#1b48e8" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg></i>PERBAIKAN RUMAH BERTAHAP</span>
+          <span className="lp-badge" style={{ animationDelay: "0s" }}><i><svg viewBox="0 0 24 24" fill="none" stroke="#0050fd" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg></i>PERBAIKAN RUMAH BERTAHAP</span>
           <h1 style={{ animationDelay: ".07s" }}>Perbaikan rumah yang<br />mengikuti kemampuan</h1>
           <p style={{ animationDelay: ".14s" }}>Setiap rumah punya kondisi, biaya, dan pihak yang terlibat berbeda-beda.</p>
           <div className="lp-btns" style={{ animationDelay: ".21s" }}>
-            <a href="#manfaat" className="lp-dark" onClick={(e) => e.preventDefault()}>Lihat Manfaat</a>
-            <a href="#" className="lp-tour" onClick={(e) => e.preventDefault()}>▷ Lihat cara kerjanya</a>
+            <a href="#manfaat" className="lp-dark">Lihat Manfaat</a>
+            <a href="#produk" className="lp-tour">▷ Lihat cara kerjanya</a>
           </div>
         </div>
-        <div className="lp-dash-in"><HeroTour /></div>
+        <div className="lp-dash-in" id="produk"><HeroTour /></div>
         <div className="lp-grass-pos" ref={grass}><Grass cursor={cursor} /></div>
-        <div className="lp-marquee" aria-label="Untuk siapa Tapak">
+        <div className="lp-marquee" id="untuk" aria-label="Untuk siapa Tapak">
           <div>
             {[0, 1].map((k) => (
               <ul key={k} aria-hidden={k === 1}>
